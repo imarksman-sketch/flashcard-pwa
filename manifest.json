@@ -1,0 +1,31 @@
+{
+  "name": "FlashCard Pro — Học thẻ ghi nhớ & ảnh",
+  "short_name": "FlashCard",
+  "description": "Ứng dụng học Flashcard, hình ảnh, che nhãn sơ đồ (Image Occlusion) và lặp lại ngắt quãng chạy offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F172A",
+  "theme_color": "#4F46E5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

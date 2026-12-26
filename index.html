@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FlashCard Pro — Học thẻ ghi nhớ &amp; Hình ảnh</title>
+  <meta name="description" content="Ứng dụng học Flashcard, ảnh minh họa, che nhãn trên ảnh (Image Occlusion), trắc nghiệm và lặp lại ngắt quãng chạy offline." />
+
+  <!-- PWA & iOS/iPadOS Home Screen -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4F46E5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FlashCard" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Thanh tiêu đề -->
+    <header class="app-header">
+      <div class="header-inner">
+        <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="Về trang chủ">
+          <img src="./icons/icon.svg" alt="" class="brand-logo" width="32" height="32" />
+          <span class="brand-title">FlashCard Pro</span>
+        </button>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="headerImportBtn" title="Nhập nhanh từ Quizlet / Excel">
+            📋 <span class="hide-xs">Nhập Quizlet</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="headerBackupBtn" title="Sao lưu &amp; Khôi phục dữ liệu">
+            💾 <span class="hide-xs">Sao lưu</span>
+          </button>
+          <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="app-main" id="appMain">
+      <!-- View 1: Trang chủ (Danh sách thư mục & bộ thẻ) -->
+      <section id="homeView" class="view-section">
+        <div class="hero-summary" id="homeSummaryBar">
+          <div class="hero-summary-text">
+            <h1 class="hero-title">Thư viện học tập</h1>
+            <p class="hero-subtitle" id="homeSummaryStats">Đang tải dữ liệu...</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="newDeckBtn">+ Tạo bộ thẻ</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="folder-chips" id="folderChips"></div>
+          <div class="search-box">
+            <span class="search-icon">🔎</span>
+            <input type="search" id="deckSearchInput" class="input" placeholder="Tìm kiếm bộ thẻ..." />
+          </div>
+        </div>
+
+        <div class="deck-grid" id="deckGrid"></div>
+      </section>
+
+      <!-- View 2: Chi tiết bộ thẻ -->
+      <section id="deckView" class="view-section" hidden>
+        <div class="deck-top-nav">
+          <button type="button" class="btn btn-ghost btn-sm" id="backToHomeBtn">← Tất cả bộ thẻ</button>
+          <div class="deck-top-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="editDeckBtn">✏️ Sửa tên</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="exportDeckBtn">📤 Xuất bộ thẻ</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="deleteDeckBtn">🗑️ Xóa</button>
+          </div>
+        </div>
+
+        <div class="deck-header-card">
+          <div class="deck-header-info">
+            <span class="folder-pill" id="deckViewFolder"></span>
+            <h1 class="deck-view-title" id="deckViewTitle"></h1>
+            <p class="deck-view-desc" id="deckViewDesc"></p>
+          </div>
+          <div class="deck-study-actions">
+            <button type="button" class="btn btn-primary" id="studySrsBtn">
+              🧠 Ôn thẻ đến hạn <span class="pill-count" id="deckDueCountBadge">0</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="studyFreeBtn">🃏 Lật thẻ tự do</button>
+            <button type="button" class="btn btn-secondary" id="studyQuizBtn">✅ Trắc nghiệm</button>
+          </div>
+        </div>
+
+        <div class="deck-toolbar">
+          <div class="deck-add-group">
+            <button type="button" class="btn btn-primary btn-sm" id="addBasicCardBtn">+ Thêm thẻ chữ/ảnh</button>
+            <button type="button" class="btn btn-accent btn-sm" id="addOcclusionBtn">🖼️ Che nhãn ảnh</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="deckImportBtn">📋 Nhập từ Quizlet</button>
+          </div>
+          <div class="search-box search-box-sm">
+            <span class="search-icon">🔎</span>
+            <input type="search" id="cardSearchInput" class="input" placeholder="Tìm trong bộ thẻ..." />
+          </div>
+        </div>
+
+        <div class="card-list" id="cardList"></div>
+      </section>
+
+      <!-- View 3: Màn hình học (Flashcard / Quiz) -->
+      <section id="studyView" class="view-section" hidden></section>
+    </main>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Tạo / Sửa Bộ thẻ
+       =================================================== -->
+  <div class="modal-backdrop" id="deckModal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="deckModalTitle">
+      <div class="modal-header">
+        <h2 id="deckModalTitle">Tạo bộ thẻ mới</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="deckModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="deckForm" class="modal-body">
+        <input type="hidden" id="deckFormId" />
+        <div class="form-group">
+          <label for="deckNameInput">Tên bộ thẻ *</label>
+          <input type="text" id="deckNameInput" class="input" required placeholder="Ví dụ: Giải phẫu vùng đầu cổ, Từ vựng IELTS..." />
+        </div>
+        <div class="form-group">
+          <label for="deckFolderSelect">Thư mục</label>
+          <select id="deckFolderSelect" class="input"></select>
+        </div>
+        <div class="form-group">
+          <label for="deckDescInput">Mô tả (không bắt buộc)</label>
+          <textarea id="deckDescInput" class="input" rows="2" placeholder="Ghi chú ngắn về nội dung bộ thẻ..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="deckModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu bộ thẻ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Quản lý Thư mục
+       =================================================== -->
+  <div class="modal-backdrop" id="folderModal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="folderModalTitle">
+      <div class="modal-header">
+        <h2 id="folderModalTitle">Quản lý thư mục</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="folderModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="folderForm" class="folder-create-row">
+          <input type="text" id="newFolderNameInput" class="input" placeholder="Tên thư mục mới..." required />
+          <input type="color" id="newFolderColorInput" class="color-picker" value="#4F46E5" title="Chọn màu thư mục" />
+          <button type="submit" class="btn btn-primary btn-sm">Thêm</button>
+        </form>
+        <div class="folder-manage-list" id="folderManageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Thêm / Sửa Thẻ chữ & Ảnh
+       =================================================== -->
+  <div class="modal-backdrop" id="cardModal" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+      <div class="modal-header">
+        <h2 id="cardModalTitle">Thêm thẻ mới</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="cardModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="cardForm" class="modal-body">
+        <input type="hidden" id="cardFormId" />
+
+        <div class="paste-target-bar">
+          <span>Mẹo máy tính: Nhấn <strong>Ctrl+V / Cmd+V</strong> để dán ảnh nhanh vào:</span>
+          <label class="radio-pill">
+            <input type="radio" name="pasteSide" value="front" checked /> Mặt trước
+          </label>
+          <label class="radio-pill">
+            <input type="radio" name="pasteSide" value="back" /> Mặt sau
+          </label>
+        </div>
+
+        <div class="card-editor-grid">
+          <!-- Mặt trước -->
+          <div class="editor-side-box">
+            <div class="editor-side-head">
+              <strong>Mặt trước (Câu hỏi / Thuật ngữ)</strong>
+            </div>
+            <textarea id="cardFrontText" class="input" rows="3" placeholder="Nhập nội dung mặt trước..."></textarea>
+            <div class="image-upload-row">
+              <label class="btn btn-secondary btn-sm file-btn">
+                🖼️ Chọn ảnh mặt trước
+                <input type="file" id="frontImageInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="removeFrontImgBtn" hidden>Xóa ảnh</button>
+            </div>
+            <div class="editor-img-preview" id="frontImgPreview" hidden>
+              <img id="frontImgPreviewEl" alt="Xem trước ảnh mặt trước" />
+            </div>
+          </div>
+
+          <!-- Mặt sau -->
+          <div class="editor-side-box">
+            <div class="editor-side-head">
+              <strong>Mặt sau (Đáp án / Định nghĩa)</strong>
+            </div>
+            <textarea id="cardBackText" class="input" rows="3" placeholder="Nhập nội dung mặt sau..."></textarea>
+            <div class="image-upload-row">
+              <label class="btn btn-secondary btn-sm file-btn">
+                🖼️ Chọn ảnh mặt sau
+                <input type="file" id="backImageInput" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="removeBackImgBtn" hidden>Xóa ảnh</button>
+            </div>
+            <div class="editor-img-preview" id="backImgPreview" hidden>
+              <img id="backImgPreviewEl" alt="Xem trước ảnh mặt sau" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="cardModal">Hủy</button>
+          <button type="submit" class="btn btn-secondary" id="saveAndNextCardBtn">Lưu &amp; Thêm tiếp</button>
+          <button type="submit" class="btn btn-primary" id="saveCardBtn">Lưu thẻ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Trình Che nhãn trên ảnh (Image Occlusion)
+       =================================================== -->
+  <div class="modal-backdrop" id="occlusionModal" hidden>
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="occlusionModalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="occlusionModalTitle">Che nhãn trên ảnh (Image Occlusion)</h2>
+          <p class="modal-subtitle">Tải ảnh lên, kéo để vẽ ô che từng chi tiết. Mỗi ô che sẽ thành 1 thẻ ôn tập.</p>
+        </div>
+        <button type="button" class="btn btn-icon" id="occCloseBtn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-body occ-modal-body">
+        <div class="occ-top-controls">
+          <div class="occ-prompt-field">
+            <label for="occPromptInput">Câu hỏi chung</label>
+            <input type="text" id="occPromptInput" class="input" placeholder="Điền tên phần được đánh dấu trên hình" />
+          </div>
+          <label class="btn btn-secondary btn-sm file-btn">
+            📁 Chọn / Đổi ảnh
+            <input type="file" id="occFileInput" accept="image/*" hidden />
+          </label>
+          <span class="badge badge-primary" id="occMaskCountBadge">0 ô che</span>
+        </div>
+
+        <!-- Vùng trống khi chưa chọn ảnh -->
+        <div class="occ-empty-dropzone" id="occEmptyState">
+          <div class="occ-empty-icon">🖼️</div>
+          <p><strong>Chọn ảnh từ máy / Thư viện ảnh</strong> hoặc nhấn <strong>Ctrl+V / Cmd+V</strong> để dán ảnh từ clipboard.</p>
+          <label class="btn btn-primary file-btn">
+            Chọn hình ảnh ngay
+            <input type="file" id="occFileInputSecondary" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <!-- Vùng vẽ ô che trên ảnh -->
+        <div class="occ-stage-wrap" id="occStageWrap" hidden>
+          <div class="occ-editor-stage">
+            <img id="occStageImg" alt="Ảnh để vẽ ô che" draggable="false" />
+            <div class="occ-canvas-overlay" id="occCanvasOverlay"></div>
+          </div>
+        </div>
+
+        <!-- Thanh công cụ chỉnh nhãn ô đang chọn -->
+        <div class="occ-tools-panel" id="occToolsPanel" hidden>
+          <div class="occ-inspector-row">
+            <span class="occ-selected-hint" id="occSelectedMaskHint">Chạm vào một ô che để sửa nhãn</span>
+            <input type="text" id="occLabelInput" class="input" placeholder="Nhãn / Đáp án cho ô này (tùy chọn, dùng cho Trắc nghiệm)..." disabled />
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="occDeleteMaskBtn" disabled>🗑️ Xóa ô</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="occClearMasksBtn" disabled>Xóa tất cả</button>
+          </div>
+          <div class="occ-mask-list" id="occMaskList"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="occCancelBtn">Hủy</button>
+        <button type="button" class="btn btn-primary" id="occSaveBtn">Lưu thành các thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Nhập nhanh từ Quizlet / Excel
+       =================================================== -->
+  <div class="modal-backdrop" id="importModal" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-header">
+        <h2 id="importModalTitle">Nhập nhanh từ Quizlet / Excel</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="importModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-hint">
+          Trên Quizlet, mở bộ thẻ → chọn <strong>⋯ → Export (Xuất)</strong> → Sao chép văn bản rồi dán vào đây (hoặc copy trực tiếp 2 cột từ Excel / Google Sheets).
+        </p>
+
+        <div class="import-options-grid">
+          <div class="form-group">
+            <label for="importTargetDeck">Nhập vào bộ thẻ</label>
+            <select id="importTargetDeck" class="input"></select>
+          </div>
+          <div class="form-group" id="importNewDeckNameWrap" hidden>
+            <label for="importNewDeckName">Tên bộ thẻ mới</label>
+            <input type="text" id="importNewDeckName" class="input" placeholder="Ví dụ: Bộ thẻ nhập từ Quizlet" />
+          </div>
+        </div>
+
+        <div class="import-options-grid">
+          <div class="form-group">
+            <label for="importTermSep">Ngăn cách giữa Thuật ngữ &amp; Định nghĩa</label>
+            <select id="importTermSep" class="input">
+              <option value="tab">Tab (Mặc định Quizlet / Excel)</option>
+              <option value="dash">Dấu gạch ngang ( - )</option>
+              <option value="comma">Dấu phẩy (,)</option>
+              <option value="semicolon">Dấu chấm phẩy (;)</option>
+              <option value="custom">Tự nhập...</option>
+            </select>
+            <input type="text" id="importTermSepCustom" class="input mt-xs" placeholder="Ký tự ngăn cách..." hidden />
+          </div>
+          <div class="form-group">
+            <label for="importCardSep">Ngăn cách giữa các Thẻ</label>
+            <select id="importCardSep" class="input">
+              <option value="newline">Xuống dòng (Mặc định)</option>
+              <option value="blankline">Dòng trống</option>
+              <option value="custom">Tự nhập...</option>
+            </select>
+            <input type="text" id="importCardSepCustom" class="input mt-xs" placeholder="Ký tự ngăn thẻ..." hidden />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="importRawTextarea">Dán dữ liệu văn bản</label>
+          <textarea id="importRawTextarea" class="input code-textarea" rows="6" placeholder="Apple&#9;Quả táo&#10;Banana&#9;Quả chuối&#10;Orange&#9;Quả cam"></textarea>
+        </div>
+
+        <div class="import-preview-box">
+          <div class="import-preview-head">
+            <strong>Xem trước</strong>
+            <span id="importPreviewCount" class="badge badge-primary">0 thẻ hợp lệ</span>
+          </div>
+          <div id="importPreviewList" class="import-preview-list"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal="importModal">Hủy</button>
+        <button type="button" class="btn btn-primary" id="confirmImportBtn" disabled>Nhập thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       MODAL: Sao lưu & Khôi phục JSON
+       =================================================== -->
+  <div class="modal-backdrop" id="backupModal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+      <div class="modal-header">
+        <h2 id="backupModalTitle">Sao lưu &amp; Đồng bộ thiết bị</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="backupModal" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="storage-stats-box" id="backupStorageStats">Đang tính dung lượng...</div>
+
+        <div class="backup-section">
+          <h3>1. Xuất tệp sao lưu (.json)</h3>
+          <p class="muted-hint">Đóng gói toàn bộ bộ thẻ, lịch sử ôn tập và hình ảnh thành 1 file để gửi sang iPhone/iPad hoặc máy tính khác.</p>
+          <button type="button" class="btn btn-primary btn-block" id="exportAllBackupBtn">⬇️ Tải xuống tệp sao lưu (.json)</button>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="backup-section">
+          <h3>2. Nhập từ tệp sao lưu (.json)</h3>
+          <label class="btn btn-secondary btn-block file-btn">
+            📂 Chọn tệp .json từ thiết bị
+            <input type="file" id="importBackupFileInput" accept=".json,application/json" hidden />
+          </label>
+          <div id="backupImportConfirmBox" class="backup-confirm-box" hidden>
+            <p id="backupImportSummary"></p>
+            <div class="backup-mode-btns">
+              <button type="button" class="btn btn-primary btn-sm" id="backupMergeBtn">➕ Gộp thêm</button>
+              <button type="button" class="btn btn-danger btn-sm" id="backupReplaceBtn">⚠️ Ghi đè tất cả</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       LIGHTBOX: Phóng to ảnh
+       =================================================== -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Đóng ảnh">✕</button>
+    <img id="lightboxImg" alt="Xem ảnh phóng to" />
+  </div>
+
+  <!-- Toast thông báo -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
