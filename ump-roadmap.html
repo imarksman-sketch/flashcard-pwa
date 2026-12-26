@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TA Khám chữa bệnh UMP · Lộ trình 13 tuần (20–30p/ngày)</title>
+  <meta name="description" content="Lộ trình ôn thi Kiểm tra và công nhận Sử dụng thành thạo tiếng Anh trong khám bệnh, chữa bệnh tại ĐHYD TP.HCM (UMP)." />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAF9;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F5F3;
+      --surface-hover: #E7EFEA;
+      --border: #E2E8E5;
+      --border-strong: #CBD5D0;
+      --text: #111815;
+      --text-muted: #4B5550;
+      --text-subtle: #6B7570;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ECFDF5;
+      --accent-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --amber-text: #92400E;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 21, 0.05);
+      --shadow-md: 0 6px 20px rgba(17, 24, 21, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ring-track: #E2E8E5;
+    }
+
+    html.dark {
+      --bg: #0E1311;
+      --surface: #151C19;
+      --surface-soft: #1D2622;
+      --surface-hover: #25302B;
+      --border: #28342F;
+      --border-strong: #374640;
+      --text: #F2F7F4;
+      --text-muted: #B6C3BC;
+      --text-subtle: #87968F;
+      --accent: #10B981;
+      --accent-hover: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --amber-text: #FCD34D;
+      --blue: #60A5FA;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --blue-border: rgba(59, 130, 246, 0.4);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --ring-track: #28342F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea { font-family: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .icon-btn.primary-link {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .icon-btn.primary-link:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    /* Isolation badge */
+    .isolation-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Hero card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .ring-wrap { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+    .ring-wrap svg { width: 80px; height: 80px; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--ring-track); stroke-width: 7; }
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .hero-mid { min-width: 0; }
+    .hero-heading-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-title { font-size: 16px; font-weight: 800; }
+    .hero-count { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+    .progress-bar-track {
+      height: 8px;
+      background: var(--ring-track);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.45s ease;
+    }
+
+    .vstep-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .vstep-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .vstep-pill.weak {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+    .countdown-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 145px;
+    }
+    .countdown-val { font-size: 19px; font-weight: 800; color: var(--accent); line-height: 1.15; }
+    .countdown-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+
+    /* Nav tabs */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .view-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .view-tab {
+      border: none;
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .view-tab:hover { color: var(--text); background: var(--surface-soft); }
+    .view-tab.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .saved-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+    .saved-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+
+    /* Cards & sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .section-sub { font-size: 12px; font-weight: 600; color: var(--text-subtle); }
+
+    /* Step 0 card */
+    .step0-card {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, var(--amber-soft) 0%, var(--surface) 42%);
+    }
+
+    /* Phase header */
+    .phase-block { margin-bottom: 22px; }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .phase-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .phase-title { font-size: 16px; font-weight: 800; }
+    .phase-meta { font-size: 12.5px; color: var(--text-subtle); font-weight: 500; }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .week-card.done-all { border-color: var(--accent-border); background: var(--accent-soft); }
+    .week-card.tet-week { border-color: var(--amber-border); }
+
+    .week-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .week-name { font-size: 14.5px; font-weight: 800; }
+    .week-dates { font-size: 12px; color: var(--text-subtle); font-weight: 600; }
+    .week-progress-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .week-card.done-all .week-progress-chip {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .week-desc { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Checkboxes */
+    .check-list { display: flex; flex-direction: column; gap: 7px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-size: 13px;
+    }
+    .check-item:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .check-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--text-muted);
+    }
+    .check-item.checked span { text-decoration: line-through; }
+
+    .note-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12.5px;
+      resize: vertical;
+      min-height: 40px;
+    }
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-subtle);
+      background: var(--surface-soft);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Two-column layout for Schedule tab */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 0.02em;
+      padding: 8px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+    }
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .preset-btn, .ctrl-btn {
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover, .ctrl-btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .preset-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .timer-controls { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
+    .ctrl-btn.start { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .ctrl-btn.start:hover { background: var(--accent-hover); }
+
+    /* Speaking 4-step box */
+    .four-step-list { display: grid; gap: 8px; }
+    .step-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Go/No-Go banner */
+    .gonogo-banner {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .gonogo-banner.is-go {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .gonogo-title { font-size: 15px; font-weight: 800; }
+    .gonogo-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    /* Allocation bars */
+    .alloc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .alloc-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .alloc-pct { font-size: 18px; font-weight: 800; color: var(--accent); }
+    .alloc-label { font-size: 12px; font-weight: 700; }
+    .alloc-note { font-size: 11.5px; color: var(--text-subtle); }
+
+    /* Resource links */
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .res-item {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+    .res-title { font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+    .res-desc { font-size: 12.5px; color: var(--text-muted); }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+    }
+    .tag.local {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-subtle);
+      flex-wrap: wrap;
+    }
+    .danger-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .danger-btn:hover { background: var(--danger-soft); border-color: var(--danger); }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 860px) {
+      .hero-card { grid-template-columns: auto 1fr; }
+      .hero-right { grid-column: 1 / -1; flex-direction: row; align-items: center; width: 100%; justify-content: space-between; }
+      .schedule-grid, .week-grid, .res-grid { grid-template-columns: 1fr; }
+      .alloc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .app-shell { padding: 14px 12px 44px; }
+      .brand-title { font-size: 16px; }
+      .hero-card { grid-template-columns: 1fr; text-align: left; }
+      .ring-wrap { width: 68px; height: 68px; }
+      .ring-wrap svg { width: 68px; height: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">🩺</div>
+        <div>
+          <div class="brand-title">TA Khám chữa bệnh UMP</div>
+          <div class="brand-sub">Đợt 40 (03/2027) / Dự phòng Đợt 41 (06/2027) · 20–30 phút/ngày</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="icon-btn primary-link" title="Mở thư viện FlashCard Pro">🃏 FlashCard</a>
+        <a href="./english-sprint.html" class="icon-btn" title="Mở English Sprint 9 Ngày (tách riêng)">🗣️ English Sprint</a>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Đổi giao diện sáng/tối">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Tối</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="isolation-note">
+      🔒 Dữ liệu lộ trình UMP được lưu riêng biệt (<code>localStorage</code> độc lập) — không trộn với English Sprint hay FlashCard Pro.
+    </div>
+
+    <section class="hero-card" aria-label="Tổng tiến độ ôn thi UMP">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="ring-track" cx="40" cy="40" r="33"></circle>
+          <circle id="ringFill" class="ring-fill" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+        </svg>
+        <div id="ringLabel" class="ring-label">0%</div>
+      </div>
+
+      <div class="hero-mid">
+        <div class="hero-heading-row">
+          <span class="hero-title">Tiến độ ôn thi (Bước 0 + 13 tuần + Go/No-Go)</span>
+          <span id="heroCount" class="hero-count">0 / 0 mục</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div class="vstep-pills">
+          <span class="vstep-pill">VSTEP 06/2026:</span>
+          <span class="vstep-pill">Nghe 7.0</span>
+          <span class="vstep-pill">Đọc 7.0</span>
+          <span class="vstep-pill">Viết 6.5</span>
+          <span class="vstep-pill weak">Nói 4.5 → Mục tiêu 6.0+</span>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="countdown-pill">
+          <div id="countdownVal" class="countdown-val">—</div>
+          <div class="countdown-label">tới mốc Go/No-Go (08/03/2027)</div>
+        </div>
+        <a href="./index.html" class="icon-btn">🃏 Mở FlashCard UMP</a>
+      </div>
+    </section>
+
+    <nav class="nav-bar" aria-label="Chuyển mục">
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-tab="roadmap" type="button">Lộ trình 13 tuần</button>
+        <button class="view-tab" data-tab="schedule" type="button">Lịch tuần 25p/ngày</button>
+        <button class="view-tab" data-tab="gonogo" type="button">Mốc Go / No-Go</button>
+        <button class="view-tab" data-tab="resources" type="button">Tài liệu &amp; Đề UMP</button>
+      </div>
+      <div class="saved-indicator">
+        <span class="saved-dot"></span>
+        <span id="saveStateText">Tự động lưu trên trình duyệt</span>
+      </div>
+    </nav>
+
+    <!-- TAB 1: LỘ TRÌNH 13 TUẦN -->
+    <section id="tab-roadmap">
+      <div class="card step0-card">
+        <div class="section-title">
+          <span>⚠️ Bước 0 — Việc cần làm ngay</span>
+          <span class="section-sub">26/12/2026 – 03/01/2027</span>
+        </div>
+        <div id="step0List" class="check-list"></div>
+      </div>
+
+      <div id="phasesContainer"></div>
+    </section>
+
+    <!-- TAB 2: LỊCH TUẦN 25P/NGÀY -->
+    <section id="tab-schedule" hidden>
+      <div class="alloc-grid">
+        <div class="alloc-box">
+          <div class="alloc-pct">~40%</div>
+          <div class="alloc-label">Speaking lâm sàng</div>
+          <div class="alloc-note">Nói thành tiếng + ghi âm 2 phút</div>
+        </div>
+        <div class="alloc-box">
+          <div class="alloc-pct">~30%</div>
+          <div class="alloc-label">Thuật ngữ y khoa</div>
+          <div class="alloc-note">Bộ 3: Term ↔ Triệu chứng ↔ Layman</div>
+        </div>
+        <div class="alloc-box">
+          <div class="alloc-pct">~20%</div>
+          <div class="alloc-label">Writing y khoa</div>
+          <div class="alloc-note">4 dạng 120–180 từ + ngữ pháp</div>
+        </div>
+        <div class="alloc-box">
+          <div class="alloc-pct">~10%</div>
+          <div class="alloc-label">Nghe &amp; Đọc duy trì</div>
+          <div class="alloc-note">Giữ nền VSTEP 7.0 trên OET/UMP</div>
+        </div>
+      </div>
+
+      <div class="schedule-grid">
+        <div class="card">
+          <div class="section-title">
+            <span>📅 Lịch học mẫu hàng tuần (~25 phút/ngày)</span>
+            <span class="section-sub">5–6 buổi/tuần</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:92px">Ngày</th>
+                  <th style="width:175px">Trọng tâm</th>
+                  <th>Nội dung thực hành cụ thể</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Thứ 2</strong></td>
+                  <td>Thuật ngữ (15') + Đọc nhanh (10')</td>
+                  <td>Học 10–15 từ theo hệ cơ quan (<code>prefix – root – suffix</code> + nghĩa + cách nói phổ thông), đọc to từng từ. Đọc 1 đoạn ngắn giáo trình UMP Clean OCR.</td>
+                </tr>
+                <tr>
+                  <td><strong>Thứ 3</strong></td>
+                  <td>Speaking lâm sàng (25')</td>
+                  <td>Chọn 1 bệnh của tuần, tập nói theo khung 4 bước, <strong>ghi âm 2 phút</strong> rồi nghe lại sửa chỗ ngập ngừng.</td>
+                </tr>
+                <tr>
+                  <td><strong>Thứ 4</strong></td>
+                  <td>Writing y khoa (25')</td>
+                  <td>Tuần 1–4: làm 5–8 câu ngữ pháp từ <em>Grammar in Medical Context</em>.<br>Tuần 5–13: viết 1 bài ngắn 120–180 từ (<em>Health Education / SOAP / Email / Essay</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Thứ 5</strong></td>
+                  <td>Thuật ngữ (15') + Nghe nhẹ (10')</td>
+                  <td>Ôn từ Thứ 2 bằng <em>active recall</em> (nhìn mô tả triệu chứng → đọc to thuật ngữ). Nghe 1 hội thoại bác sĩ–bệnh nhân (OET hoặc clip 3–5 phút).</td>
+                </tr>
+                <tr>
+                  <td><strong>Thứ 6</strong></td>
+                  <td>Speaking phản xạ (25')</td>
+                  <td>Đóng vai giải thích bệnh bằng lời phổ thông (dặn <em>red flags</em>) hoặc luyện Part 2 (<em>"What's your major?"</em>). Ghi âm 2 phút.</td>
+                </tr>
+                <tr>
+                  <td><strong>Thứ 7</strong></td>
+                  <td>Ghép kỹ năng &amp; Tổng ôn (25–30')</td>
+                  <td>Lấy ca bệnh đã nói trong tuần → viết nhanh đoạn dặn dò 100–120 từ (15'), sau đó ôn lại 20 từ vựng + nghe/đọc ngắn (10–15').</td>
+                </tr>
+                <tr>
+                  <td><strong>Chủ nhật</strong></td>
+                  <td>Nghỉ hoặc bù buổi trực</td>
+                  <td>Không bắt buộc học mới; rà sổ lỗi sai 5 phút nếu rảnh.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px;font-size:12.5px;color:var(--text-muted);background:var(--surface-soft);padding:10px 12px;border-radius:10px;border:1px solid var(--border);">
+            <strong>Quy tắc ngày trực / bận đột xuất:</strong> Tối thiểu <strong>5 phút ôn thẻ từ vựng (đọc to thành tiếng)</strong> trong FlashCard Pro để không đứt mạch nhiều ngày liền.
+          </p>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="section-title">
+              <span>⏱ Đồng hồ luyện tập</span>
+              <span class="section-sub">Có chuông báo nhẹ</span>
+            </div>
+            <div id="timerDisplay" class="timer-display">25:00</div>
+            <div class="timer-presets">
+              <button class="preset-btn" data-min="5" type="button">5p</button>
+              <button class="preset-btn" data-min="10" type="button">10p</button>
+              <button class="preset-btn" data-min="15" type="button">15p</button>
+              <button class="preset-btn active" data-min="25" type="button">25p</button>
+            </div>
+            <div class="timer-controls">
+              <button id="timerToggleBtn" class="ctrl-btn start" type="button">Bắt đầu</button>
+              <button id="timerResetBtn" class="ctrl-btn" type="button">Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-title">
+              <span>🗣️ Khung Speaking 4 bước</span>
+              <span class="section-sub">Dùng cho mọi bệnh lý</span>
+            </div>
+            <div class="four-step-list">
+              <div class="step-row">
+                <div class="step-num">1</div>
+                <div><strong>Definition &amp; Causes</strong><br><span style="font-size:12px;color:var(--text-muted)">Bệnh là gì, nguyên nhân thường gặp?</span></div>
+              </div>
+              <div class="step-row">
+                <div class="step-num">2</div>
+                <div><strong>Symptoms &amp; First aid / Management</strong><br><span style="font-size:12px;color:var(--text-muted)">Triệu chứng chính, xử trí sơ cứu / điều trị ban đầu?</span></div>
+              </div>
+              <div class="step-row">
+                <div class="step-num">3</div>
+                <div><strong>Investigations / Tests</strong><br><span style="font-size:12px;color:var(--text-muted)">Cần làm xét nghiệm hoặc chẩn đoán hình ảnh nào?</span></div>
+              </div>
+              <div class="step-row">
+                <div class="step-num">4</div>
+                <div><strong>Red flags / Seek medical attention</strong><br><span style="font-size:12px;color:var(--text-muted)">Dấu hiệu cảnh báo cần đi khám/cấp cứu ngay?</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MỐC GO / NO-GO -->
+    <section id="tab-gonogo" hidden>
+      <div class="card">
+        <div class="section-title">
+          <span>🎯 Tự kiểm tra Go / No-Go trước khi đóng 5.000.000 VNĐ lệ phí Đợt 40</span>
+          <span class="section-sub">Khoảng 08–10/03/2027</span>
+        </div>
+
+        <div id="gonogoBanner" class="gonogo-banner">
+          <div>
+            <div id="gonogoTitle" class="gonogo-title">Đang chuẩn bị (0/3 tiêu chí đạt)</div>
+            <div id="gonogoSub" class="gonogo-sub">Hoàn thành đủ 3 điều kiện bên dưới trước khi đóng lệ phí Đợt 40; chưa đạt thì trượt êm sang Đợt 41 (06/2027).</div>
+          </div>
+        </div>
+
+        <div id="gonogoList" class="check-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🔀 Hai nhánh sau mốc Go / No-Go</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:200px">Nhánh</th>
+                <th style="width:190px">Nhịp học</th>
+                <th>Công việc cụ thể</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nhánh A — GO Đợt 40</strong><br><span style="font-size:12px;color:var(--text-subtle)">(dự kiến cuối 03/2027)</span></td>
+                <td>Nâng lên <strong>45–60 phút/ngày</strong> trong 2 tuần nước rút</td>
+                <td>Nộp hồ sơ &amp; lệ phí Đợt 40; làm Mock Test 2 (<em>OET Medicine Sample Test 5</em> + 2 bài Writing + Speaking bốc thăm). 10 ngày cuối mỗi ngày ôn 20 từ/collocations, 5 câu định nghĩa → thuật ngữ, 1–2 bài đọc/nghe, 1 bài viết và 2 lượt nói bốc thăm thành tiếng.</td>
+              </tr>
+              <tr>
+                <td><strong>Nhánh B — NO-GO Đợt 41</strong><br><span style="font-size:12px;color:var(--text-subtle)">(dự kiến 06/2027)</span></td>
+                <td>Giữ nhịp nhẹ <strong>20–30 phút/ngày</strong> thêm 8–10 tuần</td>
+                <td>Đào sâu đọc học thuật với <em>English in Medicine for Postgraduates (Clean OCR).pdf</em>; duy trì 3–4 bản ghi âm Speaking/tuần + role-play OET và luân phiên 4 dạng Writing tới mốc Go/No-Go đầu 05/2027.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>⚖️ Đánh đổi / Rủi ro của nhịp 20–30 phút/ngày &amp; Cách giảm thiểu</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:210px">Rủi ro thực tế</th>
+                <th>Biểu hiện</th>
+                <th>Cách giảm thiểu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Thiếu sức bền phòng thi</strong></td>
+                <td>Bài thi sáng UMP kéo dài 2 tiếng liên tục; học từng mảnh 25 phút dễ mỏi não giữa bài Đọc dài.</td>
+                <td>Mỗi 3–4 tuần dành 1 buổi cuối tuần (60–90 phút) ghép liền Terminology + Reading dài + Writing để rèn sức bền.</td>
+              </tr>
+              <tr>
+                <td><strong>Chậm bật phản xạ Speaking</strong></td>
+                <td>Chỉ đọc thầm hoặc xem lời giải mà ngại mở miệng thì điểm Nói khó lên từ 4.5.</td>
+                <td>Bắt buộc ghi âm 2 phút ở các buổi Thứ 3 &amp; Thứ 6 và nghe lại tự sửa 2–3 chỗ ngập ngừng/phát âm sai.</td>
+              </tr>
+              <tr>
+                <td><strong>Trôi lịch vì chưa chốt ngày thi</strong></td>
+                <td>Dễ chững lại ở tuần 3–4 khi bận trực lâm sàng.</td>
+                <td>Cố định 1 khung giờ nhỏ mỗi ngày và neo mốc tự test cứng vào đầu tháng 03/2027 để đo tiến bộ thực tế.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TÀI LIỆU & ĐỀ UMP -->
+    <section id="tab-resources" hidden>
+      <div class="card">
+        <div class="section-title">
+          <span>📝 Cấu trúc đề thi UMP (tham khảo review Đợt 39 – 12/12/2026)</span>
+          <span class="section-sub">Diện Sử dụng thành thạo</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px">Kỹ năng</th>
+                <th style="width:130px">Buổi thi</th>
+                <th>Đặc điểm nổi bật &amp; Lưu ý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Listening</strong></td>
+                <td>Sáng (2 giờ chung L–R–W)</td>
+                <td>Part 1: Word Blank đọc chậm, nghe 2 lần (<em>Endocrine system</em>). Part 2: MCQ hội thoại bác sĩ–bệnh nhân (<em>Lymphedema</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Terminology</strong></td>
+                <td>Sáng</td>
+                <td>Bài 1: MCQ chọn tên bệnh/từ. Bài 2: 5 câu mô tả triệu chứng → tự viết đúng thuật ngữ chuyên ngành.</td>
+              </tr>
+              <tr>
+                <td><strong>Reading</strong></td>
+                <td>Sáng</td>
+                <td>3 bài đọc dài full trang: điền Summary xáo thứ tự (có cả <strong>Nha khoa</strong> như <em>Periodontitis</em>), MCQ đáp án dài (<em>Osteoarthritis</em>), True/False/Not Given (<em>Myocardial infarction</em>).</td>
+              </tr>
+              <tr>
+                <td><strong>Writing</strong> (20/100đ)</td>
+                <td>Sáng</td>
+                <td>Đợt 39: 2 bài <em>Health Education</em> (120–180 từ/bài). Các đợt khác có thể đổi sang <em>SOAP Summary</em>, <em>Patient Counseling Email</em> hoặc <em>Essay</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Speaking</strong></td>
+                <td>Chiều</td>
+                <td>Part 1: Bốc thăm 1 bệnh lý (vd <em>Nosebleed</em>) → nguyên nhân, sơ cứu, xét nghiệm. Part 2: <em>"What's your major?"</em> &amp; công việc hằng ngày.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>📚 Kho PDF sẵn có trong thư mục <code>6. TA khám chữa bệnh UMP/Tai-lieu-mien-phi/</code></span>
+        </div>
+        <div class="res-grid">
+          <div class="res-item">
+            <div class="res-title">Building a Medical Terminology Foundation 2e <span class="tag local">PDF sẵn có</span></div>
+            <div class="res-desc">887 trang, CC BY 4.0 — cấu tạo từ (<code>prefix – root – suffix</code>), đủ hệ cơ quan và có cả phần <strong>Dental/Oral structures</strong>.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title">English In Medicine For Medical Specialists (UMP HCMC) <span class="tag local">Clean OCR</span></div>
+            <div class="res-desc">Giáo trình của chính ĐHYD TP.HCM — sát văn phong đọc hiểu &amp; từ vựng chuyên khoa.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title">English in Medicine &amp; for Postgraduates <span class="tag local">Clean OCR</span></div>
+            <div class="res-desc">Giao tiếp lâm sàng (hỏi bệnh sử, thăm khám, điều trị) và bài đọc học thuật nâng cao giữ nền Reading 7.0.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title">Grammar in Medical Context <span class="tag local">Clean OCR</span></div>
+            <div class="res-desc">Ôn câu bị động, mệnh đề quan hệ, câu gián tiếp/khuyên bảo phục vụ trực tiếp Writing &amp; biến đổi câu.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title">OET Medicine Sample Tests 1–5 <span class="tag local">PDF + Audio</span></div>
+            <div class="res-desc">Bộ đề mẫu chính thức kèm Answer Key (Listening, Reading Parts A–C, Writing case notes, Speaking role-play).</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title">OET Dentistry Sample Test 1 <span class="tag local">PDF sẵn có</span></div>
+            <div class="res-desc">Bổ trợ từ vựng &amp; bài đọc Nha khoa (rất cần vì đề UMP có hỏi mảng này).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>🌐 Nguồn trực tuyến miễn phí &amp; Thông tin UMP</span>
+        </div>
+        <div class="res-grid">
+          <div class="res-item">
+            <div class="res-title"><a href="https://www.nhs.uk/conditions/" target="_blank" rel="noopener">NHS Health A to Z ↗</a> <span class="tag">Speaking &amp; Writing</span></div>
+            <div class="res-desc">Cấu trúc từng bệnh trình bày đúng khung: Overview → Symptoms → Causes → Diagnosis → Treatment → When to get help.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title"><a href="https://medlineplus.gov/medwords/medicalwords.html" target="_blank" rel="noopener">MedlinePlus — Medical Words ↗</a> <span class="tag">Terminology</span></div>
+            <div class="res-desc">Khóa ngắn miễn phí về cấu tạo thuật ngữ y khoa và mục <em>Mouth &amp; Teeth</em> giải thích dễ hiểu cho bệnh nhân.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title"><a href="https://www.msdmanuals.com" target="_blank" rel="noopener">MSD Manuals (Pro &amp; Consumer) ↗</a> <span class="tag">Reading</span></div>
+            <div class="res-desc">Bản Consumer để học cách nói đơn giản; bản Professional để đọc thuật ngữ học thuật.</div>
+          </div>
+          <div class="res-item">
+            <div class="res-title"><a href="https://chpthcm.ump.edu.vn" target="_blank" rel="noopener">Trung tâm CHPT — ĐHYD TP.HCM ↗</a> <span class="tag">Lịch thi</span></div>
+            <div class="res-desc">Canh lịch Đợt 40 / Đợt 41. SĐT: <strong>(028) 3853 9210</strong> · Email: <code>chpt@ump.edu.vn</code> / <code>ttdtnldhyd@ump.edu.vn</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Dữ liệu lộ trình UMP lưu độc lập với khóa <code>ump_clinical_english_roadmap_v1</code>. Liên kết nhanh: <a href="./index.html">FlashCard Pro</a> · <a href="./english-sprint.html">English Sprint 9 Ngày</a></span>
+      <button id="resetProgressBtn" class="danger-btn" type="button">Đặt lại tiến độ UMP</button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ump_clinical_english_roadmap_v1';
+      const GONOGO_DATE = new Date('2027-03-08T00:00:00+07:00');
+
+      const STEP0_ITEMS = [
+        {
+          id: 's0_exempt',
+          text: 'Kiểm tra ngày cấp Văn bằng 2 Ngôn ngữ Anh (nếu chưa quá 05 năm, liên hệ CHPT UMP hỏi xét miễn thi theo NĐ 96/2023/NĐ-CP).'
+        },
+        {
+          id: 's0_docs',
+          text: 'Chuẩn bị hồ sơ dự phòng: bản sao công chứng Bằng BS Y khoa, CCCD công chứng, 4 ảnh thẻ 4×6 nền trắng.'
+        },
+        {
+          id: 's0_watch',
+          text: 'Theo dõi lịch Đợt 40 / Đợt 41 trên chpthcm.ump.edu.vn và ump.edu.vn.'
+        }
+      ];
+
+      const PHASES = [
+        {
+          id: 'p1',
+          badge: 'Giai đoạn 1',
+          title: 'Phá băng Nói + Thuật ngữ hệ cơ quan & Nha khoa',
+          meta: 'Tuần 1–4 · 26/12/2026 – 24/01/2027 · Building a Medical Terminology + English in Medicine + Grammar in Medical Context',
+          weeks: [
+            {
+              id: 'w1',
+              name: 'Tuần 1',
+              dates: '26/12/2026 – 03/01/2027',
+              desc: 'Cấu tạo từ, Hô hấp & Tim mạch (MI, Hypertension, Dyspnea...) · Bị động y khoa · Part 2 "What\'s your major?"',
+              tasks: [
+                { id: 'w1_t1', text: 'Học & đọc to thuật ngữ Tuần 1 (đã có sẵn bộ 15 thẻ trong FlashCard Pro)' },
+                { id: 'w1_t2', text: 'Ôn câu bị động mô tả thủ thuật/điều trị (Grammar in Medical Context)' },
+                { id: 'w1_t3', text: 'Ghi âm 60–90 giây trả lời "What\'s your major?" + công việc hằng ngày' }
+              ]
+            },
+            {
+              id: 'w2',
+              name: 'Tuần 2',
+              dates: '04/01 – 10/01/2027',
+              desc: 'Tiêu hóa (Acute pancreatitis, gan mật) + Nha khoa (Periodontitis, Gingivitis) · Câu khuyên bảo lịch sự',
+              tasks: [
+                { id: 'w2_t1', text: 'Học & đọc to thuật ngữ Tiêu hóa + Nha khoa (đã có sẵn bộ 15 thẻ trong FlashCard Pro)' },
+                { id: 'w2_t2', text: 'Ôn mẫu câu khuyên bảo / mệnh lệnh lịch sự cho bệnh nhân' },
+                { id: 'w2_t3', text: '2 bản ghi âm (90 giây/bệnh): giải thích Acute pancreatitis & Periodontitis' }
+              ]
+            },
+            {
+              id: 'w3',
+              name: 'Tuần 3',
+              dates: '11/01 – 17/01/2027',
+              desc: 'Nội tiết (Endocrine, đái tháo đường, tuyến giáp) + Cơ xương khớp (Osteoarthritis, Osteoporosis) · Mệnh đề quan hệ',
+              tasks: [
+                { id: 'w3_t1', text: 'Học & đọc to thuật ngữ Nội tiết + Cơ xương khớp' },
+                { id: 'w3_t2', text: 'Ôn mệnh đề quan hệ mô tả bệnh lý' },
+                { id: 'w3_t3', text: 'Shadowing 1 hội thoại English in Medicine + ghi âm 2 phút Osteoporosis/Diabetes' }
+              ]
+            },
+            {
+              id: 'w4',
+              name: 'Tuần 4',
+              dates: '18/01 – 24/01/2027',
+              desc: 'Thần kinh, Tiết niệu, Bạch huyết (Lymphedema), TMH (Epistaxis / Nosebleed), Sản – Nhi · Câu gián tiếp',
+              tasks: [
+                { id: 'w4_t1', text: 'Học thuật ngữ Tuần 4 + ôn câu gián tiếp tường thuật bệnh sử' },
+                { id: 'w4_t2', text: 'Tự test 10 câu mô tả triệu chứng → đọc to thuật ngữ' },
+                { id: 'w4_t3', text: '2 bản ghi âm cấp cứu (2 phút): sơ cứu Nosebleed & nhận biết Stroke' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'p2',
+          badge: 'Giai đoạn 2',
+          title: 'Nói khung 4 bước + Đọc/Nghe duy trì trên UMP & OET',
+          meta: 'Tuần 5–8 · 25/01 – 21/02/2027 (có tuần Tết 15–21/02) · English In Medicine For Medical Specialists + OET Tests 1–3 & Dentistry 1',
+          weeks: [
+            {
+              id: 'w5',
+              name: 'Tuần 5',
+              dates: '25/01 – 31/01/2027',
+              desc: 'OET Medicine Test 1 (chia nhỏ theo ngày) + 1 bài đọc ngắn giáo trình UMP Clean OCR',
+              tasks: [
+                { id: 'w5_t1', text: 'Hoàn thành OET Medicine Test 1 (Listening + Reading)' },
+                { id: 'w5_t2', text: 'Đọc 1 đoạn ngắn trong giáo trình UMP Clean OCR' },
+                { id: 'w5_t3', text: '2 bản ghi âm bệnh lý theo khung 4 bước + 1 thẻ Speaking OET Test 1' }
+              ]
+            },
+            {
+              id: 'w6',
+              name: 'Tuần 6',
+              dates: '01/02 – 07/02/2027',
+              desc: 'OET Medicine Test 2 (chú ý Summary Completion xáo thứ tự & MCQ dài) + 1 bài Health Education ngắn',
+              tasks: [
+                { id: 'w6_t1', text: 'Hoàn thành OET Medicine Test 2 (Listening + Reading)' },
+                { id: 'w6_t2', text: 'Viết 1 bài Health Education (120–150 từ)' },
+                { id: 'w6_t3', text: '2 bản ghi âm bệnh mạn tính + 1 thẻ Speaking OET Test 2 (giảm "à, ờ")' }
+              ]
+            },
+            {
+              id: 'w7',
+              name: 'Tuần 7',
+              dates: '08/02 – 14/02/2027',
+              desc: 'OET Medicine Test 3 + OET Dentistry Test 1 (từ vựng Nha khoa)',
+              tasks: [
+                { id: 'w7_t1', text: 'Hoàn thành OET Medicine Test 3 (chia nhỏ)' },
+                { id: 'w7_t2', text: 'Đọc/nghe OET Dentistry Test 1 (gom từ vựng Nha khoa)' },
+                { id: 'w7_t3', text: '2 bản ghi âm bệnh Ngoại/Sản/Nhi + 1 thẻ Speaking OET Test 3' }
+              ]
+            },
+            {
+              id: 'w8',
+              name: 'Tuần 8 (Tuần Tết)',
+              dates: '15/02 – 21/02/2027',
+              tet: true,
+              desc: 'Nhịp nhẹ 15–20 phút/ngày giữ phản xạ miệng xuyên Tết Nguyên Đán 2027',
+              tasks: [
+                { id: 'w8_t1', text: 'Nghe lại audio hội thoại khám bệnh & lướt 30 thuật ngữ hay nhầm' },
+                { id: 'w8_t2', text: 'Tự nói tóm tắt ngắn 1 ca bệnh/ngày để không mất phản xạ miệng' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'p3',
+          badge: 'Giai đoạn 3',
+          title: 'Chuẩn hóa 4 dạng Writing + Speaking bốc thăm bấm giờ',
+          meta: 'Tuần 9–10 · 22/02 – 07/03/2027 · Bốc thăm ngẫu nhiên, chuẩn bị 2 phút, nói 2–3 phút không nhìn giấy',
+          weeks: [
+            {
+              id: 'w9',
+              name: 'Tuần 9',
+              dates: '22/02 – 28/02/2027',
+              desc: 'Health Education + SOAP Summary (120–180 từ) + bốc thăm Speaking bấm giờ',
+              tasks: [
+                { id: 'w9_t1', text: 'Viết 1 bài Health Education / Discharge Instructions (120–180 từ)' },
+                { id: 'w9_t2', text: 'Viết 1 bài Medical Report / SOAP Summary (120–180 từ)' },
+                { id: 'w9_t3', text: '4 lượt ghi âm bốc thăm không nhìn giấy + 1 lượt Part 2' }
+              ]
+            },
+            {
+              id: 'w10',
+              name: 'Tuần 10',
+              dates: '01/03 – 07/03/2027',
+              desc: 'Patient Counseling Email + Essay y tế + thi thử nói 8–10 phút',
+              tasks: [
+                { id: 'w10_t1', text: 'Viết 1 bài Patient Counseling Email (120–180 từ)' },
+                { id: 'w10_t2', text: 'Viết 1 bài Essay nghề nghiệp / y đức / y tế công cộng' },
+                { id: 'w10_t3', text: '4 lượt bốc thăm bệnh mới + 1 buổi nói thử đủ Part 1 & Part 2 (8–10p)' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'p4',
+          badge: 'Giai đoạn 4',
+          title: 'Mốc Go / No-Go & Nước rút Đợt 40 (hoặc nối tiếp Đợt 41)',
+          meta: 'Tuần 11–13 · 08/03/2027 – cuối 03/2027 · Đánh giá bằng OET Medicine Sample Test 4 & 5',
+          weeks: [
+            {
+              id: 'w11',
+              name: 'Tuần 11',
+              dates: '08/03 – 14/03/2027',
+              desc: 'Tự test Go/No-Go (OET Test 4) → nếu GO thì nộp hồ sơ & làm Mock Test 2 (OET Test 5)',
+              tasks: [
+                { id: 'w11_t1', text: 'Làm bài test Go/No-Go (OET Test 4 + 2 bài Writing + 3 bệnh Speaking)' },
+                { id: 'w11_t2', text: 'Chốt nhánh: GO Đợt 40 (nộp hồ sơ, 5.000.000đ) hoặc dời Đợt 41 (06/2027)' },
+                { id: 'w11_t3', text: 'Làm Mock Test 2 (OET Test 5) — hoặc đọc Postgraduates nếu chọn Đợt 41' }
+              ]
+            },
+            {
+              id: 'w12',
+              name: 'Tuần 12',
+              dates: '15/03 – 21/03/2027',
+              desc: 'Nước rút: mỗi ngày 20 từ + 5 câu định nghĩa → thuật ngữ + đọc/nghe + viết + 2 lượt nói',
+              tasks: [
+                { id: 'w12_t1', text: 'Ôn 20 từ/collocations + 5 câu mô tả → thuật ngữ mỗi ngày' },
+                { id: 'w12_t2', text: 'Luyện 1–2 bài đọc/nghe + 1 bài viết ngắn xoay vòng' },
+                { id: 'w12_t3', text: '2 lượt nói bốc thăm thành tiếng mỗi ngày' }
+              ]
+            },
+            {
+              id: 'w13',
+              name: 'Tuần 13',
+              dates: '22/03 – Ngày thi',
+              desc: 'Giữ phong độ, rà lỗi sai cá nhân, chuẩn bị giấy tờ trước ngày thi',
+              tasks: [
+                { id: 'w13_t1', text: 'Tổng rà lại sổ lỗi Speaking, Writing & thuật ngữ Nha khoa' },
+                { id: 'w13_t2', text: 'Trước thi 1 ngày: nghỉ sớm, kiểm tra CCCD + Giấy báo dự thi' }
+              ]
+            }
+          ]
+        }
+      ];
+
+      const GONOGO_ITEMS = [
+        { id: 'g_rl', text: 'Reading & Listening đạt từ 70% trở lên trên đề OET Medicine Sample Test 4.' },
+        { id: 'g_w', text: 'Viết đủ 2 bài Writing (120–180 từ/bài) sạch lỗi ngữ pháp trong 35–40 phút.' },
+        { id: 'g_s', text: 'Speaking bốc thăm ngẫu nhiên 3 bệnh bất kỳ: chuẩn bị tối đa 2 phút, nói đủ 4 ý trong 2–3 phút, không đứng hình quá 10 giây.' }
+      ];
+
+      function defaultState() {
+        return { checked: {}, notes: {}, theme: 'light', activeTab: 'roadmap' };
+      }
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            checked: parsed.checked && typeof parsed.checked === 'object' ? parsed.checked : {},
+            notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            activeTab: ['roadmap', 'schedule', 'gonogo', 'resources'].includes(parsed.activeTab) ? parsed.activeTab : 'roadmap'
+          };
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const el = document.getElementById('saveStateText');
+          const d = new Date();
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          el.textContent = `Đã lưu lúc ${hh}:${mm}`;
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = isDark ? 'Sáng' : 'Tối';
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.view-tab').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === tabId);
+        });
+        ['roadmap', 'schedule', 'gonogo', 'resources'].forEach((id) => {
+          document.getElementById('tab-' + id).hidden = id !== tabId;
+        });
+        saveState();
+      }
+
+      function makeCheckItem(item) {
+        const checked = !!state.checked[item.id];
+        return `
+          <label class="check-item ${checked ? 'checked' : ''}">
+            <input type="checkbox" data-check-id="${escapeHtml(item.id)}" ${checked ? 'checked' : ''} />
+            <span>${escapeHtml(item.text)}</span>
+          </label>
+        `;
+      }
+
+      function renderAll() {
+        // Step 0
+        document.getElementById('step0List').innerHTML = STEP0_ITEMS.map(makeCheckItem).join('');
+
+        // Phases & Weeks
+        const phasesHtml = PHASES.map((phase) => {
+          const weeksHtml = phase.weeks.map((week) => {
+            const doneCount = week.tasks.filter((t) => state.checked[t.id]).length;
+            const totalCount = week.tasks.length;
+            const allDone = doneCount === totalCount && totalCount > 0;
+            const noteVal = state.notes[week.id] || '';
+            return `
+              <article class="week-card ${allDone ? 'done-all' : ''} ${week.tet ? 'tet-week' : ''}">
+                <div class="week-head">
+                  <div>
+                    <div class="week-name">${escapeHtml(week.name)}</div>
+                    <div class="week-dates">${escapeHtml(week.dates)}</div>
+                  </div>
+                  <span class="week-progress-chip">${doneCount}/${totalCount}</span>
+                </div>
+                <p class="week-desc">${escapeHtml(week.desc)}</p>
+                <div class="check-list">
+                  ${week.tasks.map(makeCheckItem).join('')}
+                </div>
+                <textarea class="note-input" rows="2" data-note-id="${escapeHtml(week.id)}" placeholder="Ghi chú ngắn (từ hay quên, link audio, lỗi cần sửa)...">${escapeHtml(noteVal)}</textarea>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <div class="phase-block">
+              <div class="phase-header">
+                <div>
+                  <span class="phase-badge">${escapeHtml(phase.badge)}</span>
+                  <span class="phase-title" style="margin-left:8px">${escapeHtml(phase.title)}</span>
+                </div>
+                <div class="phase-meta">${escapeHtml(phase.meta)}</div>
+              </div>
+              <div class="week-grid">${weeksHtml}</div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('phasesContainer').innerHTML = phasesHtml;
+
+        // Go / No-Go
+        document.getElementById('gonogoList').innerHTML = GONOGO_ITEMS.map(makeCheckItem).join('');
+
+        updateProgress();
+      }
+
+      function updateProgress() {
+        const allIds = [
+          ...STEP0_ITEMS.map((i) => i.id),
+          ...PHASES.flatMap((p) => p.weeks.flatMap((w) => w.tasks.map((t) => t.id))),
+          ...GONOGO_ITEMS.map((i) => i.id)
+        ];
+        const done = allIds.filter((id) => state.checked[id]).length;
+        const total = allIds.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        const circumference = 207.35;
+        document.getElementById('ringFill').style.strokeDashoffset = String(circumference * (1 - pct / 100));
+        document.getElementById('ringLabel').textContent = `${pct}%`;
+        document.getElementById('heroCount').textContent = `${done} / ${total} mục`;
+        document.getElementById('progressBarFill').style.width = `${pct}%`;
+
+        // Go / No-Go banner
+        const gDone = GONOGO_ITEMS.filter((i) => state.checked[i.id]).length;
+        const banner = document.getElementById('gonogoBanner');
+        const gTitle = document.getElementById('gonogoTitle');
+        const gSub = document.getElementById('gonogoSub');
+        if (gDone === 3) {
+          banner.classList.add('is-go');
+          gTitle.textContent = '✅ SẴN SÀNG — GO Đợt 40 (3/3 tiêu chí đạt)';
+          gSub.textContent = 'Có thể tự tin đăng ký thi Đợt 40 (cuối 03/2027) và chuyển sang lịch nước rút 45–60 phút/ngày.';
+        } else {
+          banner.classList.remove('is-go');
+          gTitle.textContent = `Đang chuẩn bị (${gDone}/3 tiêu chí đạt)`;
+          gSub.textContent = 'Hoàn thành đủ 3 điều kiện bên dưới trước khi đóng lệ phí Đợt 40; chưa đạt thì trượt êm sang Đợt 41 (06/2027).';
+        }
+      }
+
+      function updateCountdown() {
+        const now = new Date();
+        const diffDays = Math.ceil((GONOGO_DATE.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+        const el = document.getElementById('countdownVal');
+        if (diffDays > 0) {
+          el.textContent = `Còn ${diffDays} ngày`;
+        } else if (diffDays === 0) {
+          el.textContent = 'Hôm nay!';
+        } else {
+          el.textContent = `Đã qua ${Math.abs(diffDays)} ngày`;
+        }
+      }
+
+      // Countdown Timer
+      let timerMinutes = 25;
+      let timerSecondsLeft = 25 * 60;
+      let timerInterval = null;
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.7);
+        } catch (e) {}
+      }
+
+      function renderTimer() {
+        document.getElementById('timerDisplay').textContent = formatTime(timerSecondsLeft);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        document.getElementById('timerToggleBtn').textContent = 'Bắt đầu';
+      }
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          timerMinutes = Number(btn.dataset.min) || 25;
+          timerSecondsLeft = timerMinutes * 60;
+          renderTimer();
+        });
+      });
+
+      document.getElementById('timerToggleBtn').addEventListener('click', () => {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerSecondsLeft <= 0) timerSecondsLeft = timerMinutes * 60;
+        document.getElementById('timerToggleBtn').textContent = 'Tạm dừng';
+        timerInterval = setInterval(() => {
+          timerSecondsLeft -= 1;
+          if (timerSecondsLeft <= 0) {
+            timerSecondsLeft = 0;
+            renderTimer();
+            stopTimer();
+            playChime();
+            return;
+          }
+          renderTimer();
+        }, 1000);
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        timerSecondsLeft = timerMinutes * 60;
+        renderTimer();
+      });
+
+      // Delegated events
+      document.addEventListener('change', (e) => {
+        const input = e.target;
+        if (input && input.matches('input[type="checkbox"][data-check-id]')) {
+          const id = input.dataset.checkId;
+          state.checked[id] = input.checked;
+          const label = input.closest('.check-item');
+          if (label) label.classList.toggle('checked', input.checked);
+          // update week card chip if inside one
+          const weekCard = input.closest('.week-card');
+          if (weekCard) {
+            const boxes = weekCard.querySelectorAll('input[type="checkbox"][data-check-id]');
+            const done = [...boxes].filter((b) => b.checked).length;
+            const chip = weekCard.querySelector('.week-progress-chip');
+            if (chip) chip.textContent = `${done}/${boxes.length}`;
+            weekCard.classList.toggle('done-all', done === boxes.length && boxes.length > 0);
+          }
+          saveState();
+          updateProgress();
+        }
+      });
+
+      let noteTimer = null;
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (el && el.matches('textarea[data-note-id]')) {
+          state.notes[el.dataset.noteId] = el.value;
+          clearTimeout(noteTimer);
+          noteTimer = setTimeout(saveState, 300);
+        }
+      });
+
+      document.querySelectorAll('.view-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        if (!confirm('Xóa toàn bộ checklist và ghi chú của riêng Lộ trình TA Khám chữa bệnh UMP? (Không ảnh hưởng FlashCard Pro hay English Sprint)')) return;
+        const keepTheme = state.theme;
+        state = defaultState();
+        state.theme = keepTheme;
+        saveState();
+        renderAll();
+      });
+
+      // Init
+      applyTheme();
+      renderAll();
+      updateCountdown();
+      switchTab(state.activeTab);
+      renderTimer();
+    })();
+  </script>
+</body>
+</html>

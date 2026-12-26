@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Sprint 9 Ngày · 26/12 – 03/01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F2ED;
+      --surface-hover: #EFECE6;
+      --border: #E7E5E0;
+      --border-strong: #D6D2C9;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --text-subtle: #78716C;
+      --accent: #0F766E;
+      --accent-hover: #0D5F59;
+      --accent-soft: #E6F4F2;
+      --accent-border: #99D5CE;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-border: #FCD34D;
+      --amber-text: #92400E;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 6px 20px rgba(28, 25, 23, 0.06);
+      --shadow-lg: 0 14px 34px rgba(28, 25, 23, 0.09);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --ring-track: #E7E5E0;
+    }
+
+    html.dark {
+      --bg: #111315;
+      --surface: #1A1D21;
+      --surface-soft: #22262B;
+      --surface-hover: #2A2F36;
+      --border: #2C3138;
+      --border-strong: #3B424B;
+      --text: #F4F4F5;
+      --text-muted: #B4BAC2;
+      --text-subtle: #8B929C;
+      --accent: #14B8A6;
+      --accent-hover: #2DD4BF;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-border: rgba(20, 184, 166, 0.4);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.4);
+      --amber-text: #FCD34D;
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --ring-track: #2C3138;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    html.dark .brand-mark {
+      color: #0D1414;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-subtle);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* Hero progress card */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 18px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 7;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-mid {
+      min-width: 0;
+    }
+
+    .hero-heading-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .hero-count {
+      font-size: 13px;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #10B981);
+      border-radius: 999px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-tip {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      min-width: 92px;
+      text-align: center;
+    }
+
+    .stat-pill.streak {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .stat-pill.xp {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-pill.streak .stat-value {
+      color: var(--amber-text);
+    }
+
+    .stat-pill.xp .stat-value {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Navigation tabs & Day strip */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab:hover {
+      color: var(--text);
+    }
+
+    .view-tab.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html.dark .view-tab.active {
+      color: #0D1414;
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      font-weight: 700;
+    }
+
+    .view-tab:not(.active) .tab-badge {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .saved-indicator {
+      font-size: 12px;
+      color: var(--text-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .saved-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* 9-day strip */
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .day-chip {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .day-chip:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .day-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.14);
+    }
+
+    .day-chip.done {
+      border-color: var(--accent-border);
+    }
+
+    .day-chip.busy-done {
+      border-color: var(--amber-border);
+    }
+
+    .day-chip-dow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .day-chip.active .day-chip-dow {
+      color: var(--accent);
+    }
+
+    .day-chip-date {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .day-chip-status {
+      font-size: 12px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .partial-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .empty-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+
+    .today-tag {
+      position: absolute;
+      top: -7px;
+      right: 6px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--text);
+      color: var(--bg);
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Focus grid */
+    .focus-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    /* Day header inside Focus card */
+    .day-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .day-badges {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge.neutral {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .badge.holiday {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .day-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .day-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .busy-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .busy-toggle:hover {
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .busy-toggle.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .busy-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Task Cards */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .task-item:hover {
+      border-color: var(--accent-border);
+      background: var(--surface);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .task-item.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .task-item.busy-style.checked {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+      color: transparent;
+    }
+
+    .task-item.checked .check-box {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+
+    html.dark .task-item.checked .check-box {
+      color: #0D1414;
+    }
+
+    .task-item.busy-style.checked .check-box {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #FFFFFF;
+    }
+
+    .check-box svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      display: block;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .task-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .task-item.checked .task-name {
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    .task-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .task-dur {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-subtle);
+    }
+
+    .task-xp {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .task-item.busy-style .task-xp {
+      color: var(--amber-text);
+    }
+
+    .task-desc {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .task-hint {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-subtle);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .day-complete-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Log section */
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+      background: var(--surface);
+    }
+
+    .textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .clip-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .open-clip-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .open-clip-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* Chunk collector */
+    .chunk-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    html.dark .btn-primary {
+      color: #0D1414;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .chunk-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chunk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .chunk-phrase {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chunk-meaning {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-left: 6px;
+    }
+
+    .chunk-del {
+      background: none;
+      border: none;
+      color: var(--text-subtle);
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .chunk-del:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .empty-hint {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      font-style: italic;
+      padding: 4px 2px;
+    }
+
+    /* Timer Card */
+    .timer-display {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      margin: 6px 0 10px;
+      color: var(--text);
+    }
+
+    .timer-display.running {
+      color: var(--accent);
+    }
+
+    .timer-display.finished {
+      color: var(--amber);
+    }
+
+    .timer-progress-track {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.35s linear;
+    }
+
+    .timer-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .preset-btn {
+      padding: 6px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .timer-status {
+      font-size: 12px;
+      color: var(--text-subtle);
+      text-align: center;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Channels card */
+    .channels-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .channel-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .channel-link:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    .channel-copy-btn {
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .channel-copy-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .preview-notice {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .channel-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .channel-desc {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+    }
+
+    .channel-arrow {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .rules-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rules-box strong {
+      color: var(--text);
+    }
+
+    .collapse-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      cursor: pointer;
+    }
+
+    .collapse-btn:hover {
+      color: var(--accent);
+    }
+
+    /* Summary Card (Day 9 & Overview) */
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .summary-mini {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .summary-mini-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .summary-mini-lbl {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .review-check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      width: 100%;
+      text-align: left;
+    }
+
+    .review-check.checked {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ov-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .ov-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .ov-card.done {
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, var(--accent-soft), var(--surface) 58%);
+    }
+
+    .ov-card.busy-done {
+      border-color: var(--amber-border);
+      background: linear-gradient(180deg, var(--amber-soft), var(--surface) 58%);
+    }
+
+    .ov-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ov-day {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .ov-status {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ov-mini-bar {
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ov-mini-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .ov-card.busy-done .ov-mini-fill {
+      background: var(--amber);
+    }
+
+    .ov-tasks {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ov-foot {
+      font-size: 11.5px;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Chunks / Flashcards View */
+    .chunks-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html.dark .filter-pill.active {
+      color: #0D1414;
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .flashcard:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .flashcard.mastered {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .fc-day-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fc-term {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .fc-meaning {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px dashed var(--border-strong);
+      margin-top: 8px;
+    }
+
+    .fc-meaning.hidden-mean {
+      color: var(--text-subtle);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .fc-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .master-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .master-btn.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html.dark .master-btn.on {
+      color: #0D1414;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .focus-layout {
+        grid-template-columns: 1fr;
+      }
+      .overview-grid, .flashcard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-card {
+        grid-template-columns: auto 1fr;
+      }
+      .hero-stats {
+        grid-column: 1 / -1;
+        justify-content: stretch;
+      }
+      .stat-pill {
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .day-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .chunk-form {
+        grid-template-columns: 1fr;
+      }
+      .overview-grid, .flashcard-grid, .summary-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-shell {
+        padding: 14px 12px 36px;
+      }
+      .hero-card {
+        padding: 16px;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">EN</div>
+        <div>
+          <div class="brand-title">English Sprint 9 Ngày</div>
+          <div class="brand-sub">26/12/2026 – 03/01/2027 · Phản xạ nghe – nói tự nhiên</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="icon-btn" title="Mở FlashCard Pro">🃏 FlashCard</a>
+        <a href="./ump-roadmap.html" class="icon-btn" title="Mở Lộ trình TA Khám chữa bệnh UMP">🩺 Lộ trình UMP</a>
+        <button id="darkModeBtn" class="icon-btn" type="button" aria-label="Đổi giao diện sáng/tối">
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel">Tối</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-card" aria-label="Tổng tiến độ">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle class="ring-track" cx="40" cy="40" r="33"></circle>
+          <circle id="ringFill" class="ring-fill" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+        </svg>
+        <div id="ringLabel" class="ring-label">0%</div>
+      </div>
+
+      <div class="hero-mid">
+        <div class="hero-heading-row">
+          <span class="hero-title">Tiến độ toàn chặng</span>
+          <span id="heroCount" class="hero-count">0 / 27 nhiệm vụ</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="heroTip" class="hero-tip">Bắt đầu từ 25 phút hôm nay: nghe không trượt âm, nói không dịch trong đầu.</div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-pill streak">
+          <div id="streakVal" class="stat-value">🔥 0</div>
+          <div class="stat-label">Streak ngày</div>
+        </div>
+        <div class="stat-pill xp">
+          <div id="xpVal" class="stat-value">0</div>
+          <div class="stat-label">Điểm XP</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav-bar" aria-label="Chuyển chế độ xem">
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="focus" type="button">Tập trung từng ngày</button>
+        <button class="view-tab" data-view="overview" type="button">Tổng quan 9 ngày</button>
+        <button class="view-tab" data-view="chunks" type="button">
+          Kho cụm từ
+          <span id="chunksTabBadge" class="tab-badge">0</span>
+        </button>
+      </div>
+      <div class="saved-indicator">
+        <span class="saved-dot"></span>
+        <span id="saveStateText">Tự động lưu trên trình duyệt</span>
+      </div>
+    </nav>
+
+    <div id="dayStrip" class="day-strip" role="tablist" aria-label="Chọn ngày học"></div>
+
+    <!-- FOCUS VIEW -->
+    <main id="focusView" class="focus-layout">
+      <div id="focusMain"></div>
+      <aside id="focusSide">
+        <section class="card" aria-label="Đồng hồ đếm ngược">
+          <div class="section-title">
+            <span>⏱ Đồng hồ luyện tập</span>
+            <span class="section-sub">Có chuông báo</span>
+          </div>
+          <div id="timerDisplay" class="timer-display">10:00</div>
+          <div class="timer-progress-track">
+            <div id="timerProgressFill" class="timer-progress-fill"></div>
+          </div>
+          <div class="timer-presets">
+            <button class="preset-btn" data-minutes="5" type="button">5 phút</button>
+            <button class="preset-btn active" data-minutes="10" type="button">10 phút</button>
+            <button class="preset-btn" data-minutes="15" type="button">15 phút</button>
+          </div>
+          <div class="timer-controls">
+            <button id="timerToggleBtn" class="btn-primary" type="button">Bắt đầu</button>
+            <button id="timerResetBtn" class="btn-ghost" type="button">Đặt lại</button>
+          </div>
+          <div id="timerStatus" class="timer-status">Chọn mốc thời gian rồi bấm Bắt đầu</div>
+        </section>
+
+        <section class="card" aria-label="Kênh shadowing gợi ý">
+          <div class="section-title">
+            <span>🎧 Kênh Shadowing</span>
+            <button id="toggleChannelsBtn" class="collapse-btn" type="button">Thu gọn</button>
+          </div>
+          <div id="channelsBody">
+            <div id="previewNotice" class="preview-notice hidden">
+              Khung Preview chặn mở tab ngoài — hãy bấm <strong>Copy</strong> hoặc mở file này bằng Chrome/Safari để bấm mở trực tiếp.
+            </div>
+            <div class="channels-list">
+              <div class="channel-row">
+                <a class="channel-link" href="https://www.youtube.com/@SpeakEnglishWithVanessa" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <div class="channel-name">Speak English With Vanessa</div>
+                    <div class="channel-desc">Hội thoại đời thường, giọng Mỹ rõ</div>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+                <button class="channel-copy-btn" type="button" data-copy-url="https://www.youtube.com/@SpeakEnglishWithVanessa" aria-label="Copy link kênh Speak English With Vanessa">Copy</button>
+              </div>
+              <div class="channel-row">
+                <a class="channel-link" href="https://www.youtube.com/@rachelsenglish" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <div class="channel-name">Rachel's English</div>
+                    <div class="channel-desc">Mạnh về nối âm, nuốt âm, giảm âm</div>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+                <button class="channel-copy-btn" type="button" data-copy-url="https://www.youtube.com/@rachelsenglish" aria-label="Copy link kênh Rachel's English">Copy</button>
+              </div>
+              <div class="channel-row">
+                <a class="channel-link" href="https://www.youtube.com/@mattdavella" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <div class="channel-name">Matt D'Avella</div>
+                    <div class="channel-desc">Tiếng Anh đời sống, tự nhiên thực tế</div>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+                <button class="channel-copy-btn" type="button" data-copy-url="https://www.youtube.com/@mattdavella" aria-label="Copy link kênh Matt D'Avella">Copy</button>
+              </div>
+              <div class="channel-row">
+                <a class="channel-link" href="https://www.youtube.com/@AllEarsEnglishPodcast" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <div class="channel-name">All Ears English</div>
+                    <div class="channel-desc">Podcast hội thoại 2 người, có transcript</div>
+                  </div>
+                  <span class="channel-arrow">↗</span>
+                </a>
+                <button class="channel-copy-btn" type="button" data-copy-url="https://www.youtube.com/@AllEarsEnglishPodcast" aria-label="Copy link kênh All Ears English">Copy</button>
+              </div>
+            </div>
+            <div class="rules-box">
+              <div><strong>Quy tắc 2 ngày/clip:</strong> Ngày 1 soi CC + nhại 0.9x → Ngày 2 giảm nhìn CC + nhại 1.0x.</div>
+              <div><strong>Ngày bận:</strong> Bật <em>Chế độ ngày bận (10p)</em> để giữ chuỗi Streak.</div>
+              <div><strong>Instagram Reels:</strong> Tách riêng để giải trí, không tính vào giờ luyện.</div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- OVERVIEW VIEW -->
+    <section id="overviewView" class="hidden"></section>
+
+    <!-- CHUNKS VIEW -->
+    <section id="chunksView" class="hidden"></section>
+
+    <footer class="footer">
+      <div>Dữ liệu lưu cục bộ trên trình duyệt (<code>localStorage</code>) · File sổ từ đi kèm: <strong>so-tu-vung.md</strong></div>
+      <div class="footer-actions">
+        <button id="exportBtn" class="btn-ghost" type="button">Xuất JSON</button>
+        <button id="importBtn" class="btn-ghost" type="button">Nhập JSON</button>
+        <input id="importFileInput" type="file" accept="application/json" class="hidden">
+        <button id="resetBtn" class="btn-ghost btn-danger" type="button">Đặt lại</button>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'english_sprint_9d_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 33;
+
+      const PLAN_DAYS = [
+        {
+          id: '2026-12-26',
+          dow: 'T7',
+          dateShort: '26/12',
+          fullDate: 'Thứ 7 · 26/12/2026',
+          clipBadge: 'Clip #1 · Ngày 1/2 · 0.9x',
+          clipPlaceholder: 'Tên hoặc link clip #1 (Vanessa / Matt D\'Avella)...',
+          subtitle: 'Làm quen với nhịp nối âm và ghi âm mốc xuất phát ngày đầu.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #1 (0.9x)',
+              duration: '10–15p',
+              desc: 'Chọn 1 đoạn 1–2p trên Speak English With Vanessa hoặc Matt D\'Avella. Nghe 1 lần không CC → bật CC soi chỗ trượt âm → nhại ở 0.9x.',
+              hint: 'Mẹo: Dừng lại mỗi câu, nhại theo đúng chỗ người nói nối âm hoặc lướt giọng.'
+            },
+            {
+              key: 'speaking',
+              name: 'Tự nói & ghi âm mốc ngày 1',
+              duration: '10p',
+              desc: 'Ghi âm 2p giới thiệu 1 ngày làm việc/học tập bình thường. Nghe lại 1 lượt, bắt 2 chỗ khựng rồi nói lại lần 2.',
+              hint: 'Giữ lại file ghi âm này để đến CN 03/01 nghe đối chiếu độ mượt.'
+            },
+            {
+              key: 'srs',
+              name: 'Lưu cụm từ & đọc to SRS',
+              duration: '5p',
+              desc: 'Lưu 3–5 cụm hay từ Clip #1 vào ô bên dưới (và sổ so-tu-vung.md), đọc to thành tiếng mỗi cụm 2 lần.',
+              hint: 'Ưu tiên cụm 3–5 từ có ngữ cảnh, tránh học từ đơn lẻ.'
+            }
+          ]
+        },
+        {
+          id: '2026-12-27',
+          dow: 'CN',
+          dateShort: '27/12',
+          fullDate: 'Chủ nhật · 27/12/2026',
+          clipBadge: 'Clip #1 · Ngày 2/2 · 1.0x',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #1 (tùy chọn link)...',
+          subtitle: 'Tăng tốc lên 1.0x và thử phản xạ hội thoại nhẹ với AI Voice.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #1 (1.0x)',
+              duration: '10–15p',
+              desc: 'Giảm dần nhìn CC, nhại lại đúng đoạn Clip #1 hôm qua ở tốc độ 1.0x cho trơn miệng.',
+              hint: 'Nếu trượt câu nào, tua lại đúng câu đó 3 lần rồi mới đi tiếp.'
+            },
+            {
+              key: 'speaking',
+              name: 'Roleplay AI Voice cuối tuần',
+              duration: '10p',
+              desc: 'Tình huống gọi đồ ăn / cà phê và tán gẫu nhẹ cuối tuần. Yêu cầu AI nói tốc độ tự nhiên như người bản xứ.',
+              hint: 'Dặn AI: "Don\'t correct me mid-conversation; give 3 quick tips at the end."'
+            },
+            {
+              key: 'srs',
+              name: 'Ôn cụm hôm qua & tự đặt câu',
+              duration: '5p',
+              desc: 'Ôn 3–5 cụm đã lưu ngày 26/12, tự đặt 1 câu mới áp vào cuộc sống thật và đọc to.',
+              hint: 'Mở tab "Kho cụm từ" để lật nghĩa kiểm tra nhanh.'
+            }
+          ]
+        },
+        {
+          id: '2026-12-28',
+          dow: 'T2',
+          dateShort: '28/12',
+          fullDate: 'Thứ 2 · 28/12/2026',
+          clipBadge: 'Clip #2 · Ngày 1/2 · 0.9x',
+          clipPlaceholder: 'Tên hoặc link clip #2 (Rachel\'s English)...',
+          subtitle: 'Tập trung giải mã các kiểu nối âm / giảm âm thường gặp nhất.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #2 (0.9x)',
+              duration: '10–15p',
+              desc: 'Chọn 1 đoạn 1–2p trên Rachel\'s English về nối âm / giảm âm thực tế. Soi transcript rồi nhại ở 0.9x.',
+              hint: 'Để ý các từ nhỏ (to, of, and, you) bị rút gọn gần như mất nguyên âm.'
+            },
+            {
+              key: 'speaking',
+              name: 'Tự nói về kế hoạch tuần này',
+              duration: '10p',
+              desc: 'Nói tự do 2p về việc bận nhất tuần này. Tuyệt đối không dừng lại sửa ngữ pháp giữa câu.',
+              hint: 'Ưu tiên giữ nhịp nói liên tục hơn là câu hoàn hảo.'
+            },
+            {
+              key: 'srs',
+              name: 'Lưu cụm mới + ôn cụm cũ',
+              duration: '5p',
+              desc: 'Lưu thêm 3–5 cụm từ Clip #2 và đọc lướt lại các cụm ngày 26/12.',
+              hint: 'Gắn thêm nghĩa ngắn hoặc tình huống dùng để dễ nhớ phản xạ.'
+            }
+          ]
+        },
+        {
+          id: '2026-12-29',
+          dow: 'T3',
+          dateShort: '29/12',
+          fullDate: 'Thứ 3 · 29/12/2026',
+          clipBadge: 'Clip #2 · Ngày 2/2 · 1.0x',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #2 (tùy chọn link)...',
+          subtitle: 'Bắt đúng ngữ điệu lên xuống và tập trao đổi công việc ngắn.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #2 (1.0x)',
+              duration: '10–15p',
+              desc: 'Nhại lại Clip #2 ở 1.0x, tập trung bắt đúng trọng âm câu và ngữ điệu lên xuống.',
+              hint: 'Cảm nhận như đang bắt chước nhịp nhạc của câu thay vì đọc từng chữ.'
+            },
+            {
+              key: 'speaking',
+              name: 'Roleplay AI Voice công việc',
+              duration: '10p',
+              desc: 'Trao đổi ngắn với đồng nghiệp về việc đổi lịch / nhờ hỗ trợ công việc.',
+              hint: 'Thử dùng 1–2 cụm lịch sự: "Could you cover for me?", "Would it work if..."'
+            },
+            {
+              key: 'srs',
+              name: 'Ôn nhanh SRS (đọc to)',
+              duration: '5p',
+              desc: 'Mở kho cụm từ, đọc to cả cụm lẫn 1 câu ví dụ ngắn. Không chỉ lướt bằng mắt.',
+              hint: 'Từ nào bật ra ngay trong 2 giây thì đánh dấu "Đã thuộc".'
+            }
+          ]
+        },
+        {
+          id: '2026-12-30',
+          dow: 'T4',
+          dateShort: '30/12',
+          fullDate: 'Thứ 4 · 30/12/2026',
+          clipBadge: 'Clip #3 · Ngày 1/2 · 0.9x',
+          clipPlaceholder: 'Tên hoặc link clip #3 (All Ears English)...',
+          subtitle: 'Nâng cấp lên hội thoại 2 người có tốc độ và phản ứng qua lại.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #3 (0.9x)',
+              duration: '10–15p',
+              desc: 'Chọn 1 đoạn hội thoại 2 người trên All Ears English (1–2p). Nghe không CC trước → soi chỗ nuốt âm → nhại 0.9x.',
+              hint: 'Chú ý các từ đệm tự nhiên: "Honestly", "You know what", "That makes sense".'
+            },
+            {
+              key: 'speaking',
+              name: 'Kể 1 chuyện trong tuần',
+              duration: '10p',
+              desc: 'Nói tự do 2p kể lại 1 tình huống dở khóc dở cười hoặc 1 việc khiến bạn mệt/vui trong tuần.',
+              hint: 'Tập trung kể theo mạch: chuyện gì xảy ra → bạn thấy sao → kết quả.'
+            },
+            {
+              key: 'srs',
+              name: 'Lưu 3–5 cụm cửa miệng',
+              duration: '5p',
+              desc: 'Nhặt 3–5 cụm giao tiếp cửa miệng từ Clip #3 vào kho cụm từ và đọc to.',
+              hint: 'Mỗi ngày thêm vài cụm dùng được ngay sẽ hiệu quả hơn nhồi 20 từ.'
+            }
+          ]
+        },
+        {
+          id: '2026-12-31',
+          dow: 'T5',
+          dateShort: '31/12',
+          fullDate: 'Thứ 5 · 31/12/2026',
+          clipBadge: 'Clip #3 · Ngày 2/2 · 1.0x',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #3 (tùy chọn link)...',
+          subtitle: 'Ngày cuối năm: giữ nhịp tự nhiên, nếu bận bật chế độ 10 phút.',
+          isHoliday: true,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #3 (1.0x)',
+              duration: '10–15p',
+              desc: 'Nhại lại Clip #3 ở 1.0x, cố đuổi kịp tốc độ chuyển lượt của hội thoại 2 người.',
+              hint: 'Đi chơi tối thì tranh thủ buổi sáng hoặc bật chế độ ngày bận (10p).'
+            },
+            {
+              key: 'speaking',
+              name: 'Roleplay AI Voice đón năm mới',
+              duration: '10p',
+              desc: 'Trò chuyện với một người bạn nước ngoài về kế hoạch đón năm mới và tổng kết nhẹ năm 2026.',
+              hint: 'Thử phản hồi câu hỏi mở bằng 2–3 câu liên tiếp thay vì chỉ "yes/no".'
+            },
+            {
+              key: 'srs',
+              name: 'Tổng ôn cụm từ từ 26/12',
+              duration: '5p',
+              desc: 'Lướt ôn toàn bộ cụm đã lưu từ T7 đến nay trong tab Kho cụm từ.',
+              hint: 'Ưu tiên đọc lại những cụm chưa đánh dấu "Đã thuộc".'
+            }
+          ]
+        },
+        {
+          id: '2027-01-01',
+          dow: 'T6',
+          dateShort: '01/01',
+          fullDate: 'Thứ 6 · 01/01/2027',
+          clipBadge: 'Nghỉ lễ · Phiên bản nhẹ',
+          clipPlaceholder: 'Nghe lại Clip #1 & #2 không nhìn CC',
+          subtitle: 'Chúc mừng năm mới! Chỉ cần kiểm tra nhẹ tai nghe để giữ nhịp.',
+          isHoliday: true,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Nghe kiểm tra không phụ đề',
+              duration: '10p',
+              desc: 'Nghe lại Clip #1 và Clip #2 không nhìn phụ đề, tự ước lượng xem tai đã bắt được bao nhiêu % so với ngày đầu.',
+              hint: 'Ghi nhanh % ước lượng vào phần ghi chú bên dưới để thấy tiến bộ.'
+            },
+            {
+              key: 'speaking',
+              name: 'Nói nhẹ về mục tiêu 2027',
+              duration: 'Tùy chọn',
+              desc: 'Nghỉ nói có cấu trúc — hoặc nói tự do 2p về 1 mục tiêu năm mới 2027 của bạn.',
+              hint: 'Giữ tâm lý thoải mái, ngày lễ chỉ cần không đứt mạch.'
+            },
+            {
+              key: 'srs',
+              name: 'Lướt ôn cụm hay quên nhất',
+              duration: '3p',
+              desc: 'Đọc nhanh 3–5 cụm bạn dễ quên nhất trong tuần qua.',
+              hint: 'Nhắm mắt nhẩm lại câu ví dụ ngắn của từng cụm.'
+            }
+          ]
+        },
+        {
+          id: '2027-01-02',
+          dow: 'T7',
+          dateShort: '02/01',
+          fullDate: 'Thứ 7 · 02/01/2027',
+          clipBadge: 'Clip #4 · Ngày 1/2 · 0.9x',
+          clipPlaceholder: 'Tên hoặc link clip #4 theo sở thích...',
+          subtitle: 'Chọn đúng chủ đề bạn thích để học tự nhiên và bền nhất.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #4 (0.9x)',
+              duration: '10–15p',
+              desc: 'Chọn 1 đoạn 1–2p về chủ đề bạn thích (công nghệ, sức khỏe, thể thao, du lịch) trên YouTube bản xứ. Soi CC → nhại 0.9x.',
+              hint: 'Chủ đề quen giúp não đoán ngữ cảnh nhanh và đỡ áp lực từ vựng.'
+            },
+            {
+              key: 'speaking',
+              name: 'Giải thích 1 điều bạn rành',
+              duration: '10p',
+              desc: 'Nói 2p giải thích 1 khái niệm hoặc mẹo trong lĩnh vực bạn rành cho người ngoài ngành dễ hiểu.',
+              hint: 'Dùng từ đơn giản, ví dụ đời thường thay vì thuật ngữ chuyên sâu.'
+            },
+            {
+              key: 'srs',
+              name: 'Lưu 3–5 cụm từ Clip #4',
+              duration: '5p',
+              desc: 'Nhặt 3–5 cụm hay nhất từ Clip #4 vào kho cụm từ và đọc to.',
+              hint: 'Sẵn sàng chốt danh sách 15–20 cụm thuộc lòng vào ngày mai.'
+            }
+          ]
+        },
+        {
+          id: '2027-01-03',
+          dow: 'CN',
+          dateShort: '03/01',
+          fullDate: 'Chủ nhật · 03/01/2027',
+          clipBadge: 'Clip #4 · Ngày 2/2 & Tổng kết',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #4 + nghe lại Clip #3...',
+          subtitle: 'Về đích tuần 1: đo tiến bộ thật bằng bản ghi âm đối chiếu.',
+          isHoliday: false,
+          tasks: [
+            {
+              key: 'shadowing',
+              name: 'Shadowing — Clip #4 (1.0x) + nghe #3',
+              duration: '10–15p',
+              desc: 'Nhại Clip #4 ở 1.0x + nghe lại Clip #3 không phụ đề để kiểm tra độ nhạy tai.',
+              hint: 'Bạn sẽ thấy nhiều chỗ từng trượt nay nghe rõ hơn hẳn.'
+            },
+            {
+              key: 'speaking',
+              name: 'So sánh bản ghi âm 26/12 vs 03/01',
+              duration: '10p',
+              desc: 'Nghe lại bản ghi âm ngày 26/12 và tự nói lại đúng chủ đề đó hôm nay để đo độ mượt sau 9 ngày.',
+              hint: 'Ghi nhận 1–2 điểm đã cải thiện rõ trong khung Tổng kết bên dưới.'
+            },
+            {
+              key: 'srs',
+              name: 'Chốt kho ~15–20 cụm tuần 1',
+              duration: '5p',
+              desc: 'Ôn toàn bộ cụm trong tab Kho cụm từ, đánh dấu "Đã thuộc" các cụm phản xạ mượt.',
+              hint: 'Những cụm chưa thuộc sẽ ưu tiên mang sang tuần 2.'
+            }
+          ]
+        }
+      ];
+
+      const BUSY_TASKS = [
+        {
+          key: 'busyShadow',
+          name: 'Nhại nhanh lại 1 đoạn clip cũ',
+          duration: '5p',
+          desc: 'Bật lại clip gần nhất bạn đã nghe, nhại liền mạch 1 đoạn ngắn để giữ cảm giác miệng.',
+          hint: 'Chế độ ngày bận: không cần tìm clip mới, chỉ giữ nhịp.'
+        },
+        {
+          key: 'busySrs',
+          name: 'Ôn nhanh cụm từ SRS',
+          duration: '5p',
+          desc: 'Đọc to 5 cụm từ đã lưu (ưu tiên cụm chưa thuộc).',
+          hint: 'Hoàn thành 2 bước này là giữ nguyên Streak ngày!'
+        }
+      ];
+
+      function createDefaultState() {
+        const days = {};
+        PLAN_DAYS.forEach((d) => {
+          days[d.id] = {
+            busyMode: false,
+            checks: {},
+            clip: '',
+            notes: '',
+            chunks: []
+          };
+        });
+        return {
+          darkMode: false,
+          selectedDayId: detectDefaultDayId(),
+          view: 'focus',
+          channelsOpen: true,
+          days,
+          summary: {
+            comparedRecording: false,
+            reviewedChunks: false,
+            plannedWeek2: false,
+            recordingNote: '',
+            favoriteChannel: '',
+            week2Adjustment: ''
+          }
+        };
+      }
+
+      function detectDefaultDayId() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const key = `${yyyy}-${mm}-${dd}`;
+        return PLAN_DAYS.some((d) => d.id === key) ? key : PLAN_DAYS[0].id;
+      }
+
+      function loadState() {
+        const fallback = createDefaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          const merged = {
+            ...fallback,
+            ...parsed,
+            days: { ...fallback.days },
+            summary: { ...fallback.summary, ...(parsed.summary || {}) }
+          };
+          PLAN_DAYS.forEach((d) => {
+            merged.days[d.id] = {
+              ...fallback.days[d.id],
+              ...((parsed.days && parsed.days[d.id]) || {}),
+              checks: { ...((parsed.days && parsed.days[d.id] && parsed.days[d.id].checks) || {}) },
+              chunks: Array.isArray(parsed.days && parsed.days[d.id] && parsed.days[d.id].chunks)
+                ? parsed.days[d.id].chunks
+                : []
+            };
+          });
+          if (!PLAN_DAYS.some((d) => d.id === merged.selectedDayId)) {
+            merged.selectedDayId = fallback.selectedDayId;
+          }
+          return merged;
+        } catch {
+          return fallback;
+        }
+      }
+
+      let state = loadState();
+      let chunkFilter = 'all';
+      const revealedChunks = new Set();
+
+      // Timer state
+      let timerPresetMin = 10;
+      let timerRemainingSec = 600;
+      let timerRunning = false;
+      let timerInterval = null;
+      let timerFinished = false;
+
+      // Utility helpers
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isSafeHttpUrl(value) {
+        const trimmed = String(value || '').trim();
+        if (!/^https?:\/\//i.test(trimmed)) return false;
+        try {
+          const u = new URL(trimmed);
+          return u.protocol === 'http:' || u.protocol === 'https:';
+        } catch {
+          return false;
+        }
+      }
+
+      function saveState(quiet = false) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!quiet) {
+            const el = document.getElementById('saveStateText');
+            const now = new Date();
+            el.textContent = `Đã lưu lúc ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          }
+        } catch {
+          showToast('Không thể lưu vào trình duyệt (hết dung lượng hoặc bị chặn).');
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function getDayTasks(dayId) {
+        const dState = state.days[dayId];
+        if (dState.busyMode) return BUSY_TASKS;
+        return PLAN_DAYS.find((d) => d.id === dayId).tasks;
+      }
+
+      function getDayProgress(dayId) {
+        const dState = state.days[dayId];
+        const tasks = getDayTasks(dayId);
+        const doneCount = tasks.filter((t) => Boolean(dState.checks[t.key])).length;
+        const total = tasks.length;
+        const completed = doneCount === total && total > 0;
+        return { doneCount, total, completed, busyMode: dState.busyMode };
+      }
+
+      function computeTotals() {
+        let doneTasks = 0;
+        let totalTasks = 0;
+        let xp = 0;
+        let completedDays = 0;
+        let busyDoneDays = 0;
+        let totalChunks = 0;
+        let masteredChunks = 0;
+
+        PLAN_DAYS.forEach((d) => {
+          const prog = getDayProgress(d.id);
+          doneTasks += prog.doneCount;
+          totalTasks += prog.total;
+          xp += prog.doneCount * 10;
+          if (prog.completed) {
+            xp += 20;
+            completedDays += 1;
+            if (prog.busyMode) busyDoneDays += 1;
+          }
+          const chunks = state.days[d.id].chunks;
+          totalChunks += chunks.length;
+          masteredChunks += chunks.filter((c) => c.mastered).length;
+        });
+
+        // Calculate best/active streak from consecutive completed days
+        let currentStreak = 0;
+        let running = 0;
+        let maxStreak = 0;
+        for (const d of PLAN_DAYS) {
+          if (getDayProgress(d.id).completed) {
+            running += 1;
+            if (running > maxStreak) maxStreak = running;
+          } else {
+            running = 0;
+          }
+        }
+        // Trailing streak from the latest completed day backward if no skipped completed gap before selected/today
+        let lastDoneIdx = -1;
+        PLAN_DAYS.forEach((d, idx) => {
+          if (getDayProgress(d.id).completed) lastDoneIdx = idx;
+        });
+        if (lastDoneIdx >= 0) {
+          for (let i = lastDoneIdx; i >= 0; i -= 1) {
+            if (getDayProgress(PLAN_DAYS[i].id).completed) currentStreak += 1;
+            else break;
+          }
+        }
+
+        const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        return {
+          doneTasks,
+          totalTasks,
+          pct,
+          xp,
+          completedDays,
+          busyDoneDays,
+          streak: currentStreak,
+          maxStreak,
+          totalChunks,
+          masteredChunks
+        };
+      }
+
+      // Lightweight confetti animation
+      function launchConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        const dpr = window.devicePixelRatio || 1;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ['#0F766E', '#14B8A6', '#10B981', '#F59E0B', '#FBBF24', '#3B82F6', '#FB7185'];
+        const pieces = Array.from({ length: 85 }, () => ({
+          x: w * 0.5 + (Math.random() - 0.5) * 160,
+          y: h * 0.34,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 10 - 3,
+          size: 5 + Math.random() * 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 0,
+          maxLife: 70 + Math.random() * 35
+        }));
+
+        let frameId = null;
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          let alive = 0;
+          pieces.forEach((p) => {
+            p.life += 1;
+            if (p.life >= p.maxLife) return;
+            alive += 1;
+            p.vy += 0.28;
+            p.vx *= 0.99;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            const alpha = Math.max(0, 1 - p.life / p.maxLife);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+            ctx.restore();
+          });
+          if (alive > 0) {
+            frameId = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            cancelAnimationFrame(frameId);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Gentle Web Audio chime when timer finishes
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + idx * 0.14;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.14, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.55);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.58);
+          });
+        } catch {
+          // Ignore audio errors if blocked
+        }
+      }
+
+      // Rendering functions
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
+        document.getElementById('darkModeIcon').textContent = state.darkMode ? '☀️' : '🌙';
+        document.getElementById('darkModeLabel').textContent = state.darkMode ? 'Sáng' : 'Tối';
+      }
+
+      function renderHero() {
+        const totals = computeTotals();
+        const offset = RING_CIRCUMFERENCE * (1 - totals.pct / 100);
+        document.getElementById('ringFill').style.strokeDashoffset = String(offset);
+        document.getElementById('ringLabel').textContent = `${totals.pct}%`;
+        document.getElementById('progressBarFill').style.width = `${totals.pct}%`;
+        document.getElementById('heroCount').textContent = `${totals.doneTasks} / ${totals.totalTasks} nhiệm vụ · ${totals.completedDays}/9 ngày xong`;
+        document.getElementById('streakVal').textContent = `🔥 ${totals.streak}`;
+        document.getElementById('xpVal').textContent = `${totals.xp}`;
+        document.getElementById('chunksTabBadge').textContent = `${totals.totalChunks}`;
+
+        const tipEl = document.getElementById('heroTip');
+        if (totals.completedDays === 9) {
+          tipEl.textContent = 'Xuất sắc! Bạn đã hoàn thành trọn vẹn 9 ngày Sprint. Nghe lại bản ghi âm 26/12 để tự kiểm chứng.';
+        } else if (totals.completedDays >= 5) {
+          tipEl.textContent = `Đang giữ đà rất tốt (${totals.completedDays}/9 ngày xong). Nhớ đọc to cụm từ thay vì chỉ nhìn bằng mắt.`;
+        } else if (totals.doneTasks > 0) {
+          tipEl.textContent = 'Khởi động mượt rồi! Xong đủ các bước trong ngày sẽ nhận thưởng +20 XP.';
+        } else {
+          tipEl.textContent = 'Bắt đầu từ 25 phút hôm nay: nghe không trượt âm, nói không dịch trong đầu.';
+        }
+      }
+
+      function renderDayStrip() {
+        const strip = document.getElementById('dayStrip');
+        const todayId = detectDefaultDayId();
+        strip.innerHTML = PLAN_DAYS.map((d) => {
+          const prog = getDayProgress(d.id);
+          const isActive = state.view === 'focus' && state.selectedDayId === d.id;
+          let statusHtml = '<span class="empty-dot"></span>';
+          let extraCls = '';
+          if (prog.completed && prog.busyMode) {
+            statusHtml = '⚡';
+            extraCls = 'busy-done';
+          } else if (prog.completed) {
+            statusHtml = '✅';
+            extraCls = 'done';
+          } else if (prog.doneCount > 0) {
+            statusHtml = '<span class="partial-dot" title="Đang làm dở"></span>';
+          }
+          const todayBadge = d.id === todayId ? '<span class="today-tag">Nay</span>' : '';
+          return `
+            <button type="button" role="tab" aria-selected="${isActive}" class="day-chip ${extraCls} ${isActive ? 'active' : ''}" data-day="${d.id}">
+              ${todayBadge}
+              <span class="day-chip-dow">${d.dow}</span>
+              <span class="day-chip-date">${d.dateShort}</span>
+              <span class="day-chip-status">${statusHtml}</span>
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('.day-chip').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDayId = btn.dataset.day;
+            state.view = 'focus';
+            saveState(true);
+            renderAll();
+          });
+        });
+      }
+
+      function renderTabs() {
+        document.querySelectorAll('.view-tab').forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.view === state.view);
+        });
+        document.getElementById('focusView').classList.toggle('hidden', state.view !== 'focus');
+        document.getElementById('overviewView').classList.toggle('hidden', state.view !== 'overview');
+        document.getElementById('chunksView').classList.toggle('hidden', state.view !== 'chunks');
+        document.getElementById('dayStrip').classList.toggle('hidden', state.view === 'chunks');
+      }
+
+      function buildSummaryCardHtml() {
+        const totals = computeTotals();
+        const s = state.summary;
+        return `
+          <section class="card" aria-label="Tổng kết cuối tuần">
+            <div class="section-title">
+              <span>🏁 Tổng kết cuối tuần (CN 03/01)</span>
+              <span class="section-sub">Tự động tính số liệu</span>
+            </div>
+            <div class="summary-stats-grid">
+              <div class="summary-mini">
+                <div class="summary-mini-val">${totals.completedDays}/9</div>
+                <div class="summary-mini-lbl">Ngày hoàn thành</div>
+              </div>
+              <div class="summary-mini">
+                <div class="summary-mini-val">${totals.busyDoneDays}</div>
+                <div class="summary-mini-lbl">Ngày chạy bản 10p</div>
+              </div>
+              <div class="summary-mini">
+                <div class="summary-mini-val">${totals.masteredChunks}/${totals.totalChunks}</div>
+                <div class="summary-mini-lbl">Cụm đã thuộc</div>
+              </div>
+            </div>
+
+            <button type="button" class="review-check ${s.comparedRecording ? 'checked' : ''}" data-summary-check="comparedRecording">
+              <span>${s.comparedRecording ? '✅' : '⬜'}</span>
+              <span>Đã nghe lại bản ghi âm 26/12 và so sánh với bản nói ngày 03/01</span>
+            </button>
+            <button type="button" class="review-check ${s.reviewedChunks ? 'checked' : ''}" data-summary-check="reviewedChunks">
+              <span>${s.reviewedChunks ? '✅' : '⬜'}</span>
+              <span>Đã rà soát lại toàn bộ cụm từ tuần 1 (mục tiêu 15–20 cụm)</span>
+            </button>
+            <button type="button" class="review-check ${s.plannedWeek2 ? 'checked' : ''}" data-summary-check="plannedWeek2">
+              <span>${s.plannedWeek2 ? '✅' : '⬜'}</span>
+              <span>Đã chốt kênh hợp tai và mục tiêu cho tuần tiếp theo (04/01 – 10/01)</span>
+            </button>
+
+            <div class="field-group" style="margin-top: 12px;">
+              <label class="field-label" for="sumRecNote">Nhận xét so sánh bản ghi âm 26/12 vs 03/01</label>
+              <textarea id="sumRecNote" class="textarea" placeholder="Tốc độ nói, độ ngắt quãng, chỗ nối âm nghe rõ hơn...">${escapeHtml(s.recordingNote)}</textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sumChannel">Kênh / giọng hợp tai nhất</label>
+              <input id="sumChannel" class="input" type="text" placeholder="VD: Rachel's English, Matt D'Avella..." value="${escapeHtml(s.favoriteChannel)}">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sumWeek2">Điều chỉnh cho tuần 2</label>
+              <textarea id="sumWeek2" class="textarea" placeholder="Điểm muốn tăng (nói dài hơn, giảm nhìn CC) hoặc giảm bớt...">${escapeHtml(s.week2Adjustment)}</textarea>
+            </div>
+          </section>
+        `;
+      }
+
+      function bindSummaryEvents(container) {
+        container.querySelectorAll('[data-summary-check]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.summaryCheck;
+            state.summary[key] = !state.summary[key];
+            saveState();
+            renderAll();
+          });
+        });
+        const recEl = container.querySelector('#sumRecNote');
+        if (recEl) {
+          recEl.addEventListener('input', () => {
+            state.summary.recordingNote = recEl.value;
+            saveState();
+          });
+        }
+        const chEl = container.querySelector('#sumChannel');
+        if (chEl) {
+          chEl.addEventListener('input', () => {
+            state.summary.favoriteChannel = chEl.value;
+            saveState();
+          });
+        }
+        const w2El = container.querySelector('#sumWeek2');
+        if (w2El) {
+          w2El.addEventListener('input', () => {
+            state.summary.week2Adjustment = w2El.value;
+            saveState();
+          });
+        }
+      }
+
+      function renderFocusView() {
+        const day = PLAN_DAYS.find((d) => d.id === state.selectedDayId) || PLAN_DAYS[0];
+        const dState = state.days[day.id];
+        const tasks = getDayTasks(day.id);
+        const prog = getDayProgress(day.id);
+        const safeUrl = isSafeHttpUrl(dState.clip);
+
+        const checkSvg = `
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3.5 8.5 6.8 11.8 12.8 4.6"></polyline>
+          </svg>
+        `;
+
+        const tasksHtml = tasks.map((t) => {
+          const checked = Boolean(dState.checks[t.key]);
+          return `
+            <button type="button" class="task-item ${dState.busyMode ? 'busy-style' : ''} ${checked ? 'checked' : ''}" data-task-key="${t.key}">
+              <span class="check-box">${checkSvg}</span>
+              <span class="task-body">
+                <span class="task-top">
+                  <span class="task-name">${escapeHtml(t.name)}</span>
+                  <span class="task-meta">
+                    <span class="task-dur">${escapeHtml(t.duration)}</span>
+                    <span class="task-xp">+10 XP</span>
+                  </span>
+                </span>
+                <span class="task-desc">${escapeHtml(t.desc)}</span>
+                <span class="task-hint">${escapeHtml(t.hint)}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        const completeBannerHtml = prog.completed ? `
+          <div class="day-complete-banner">
+            <span>${prog.busyMode ? '⚡ Đã hoàn thành chế độ ngày bận (+20 XP giữ Streak)!' : '🎉 Xong trọn ngày! Bạn nhận thêm +20 XP thưởng.'}</span>
+            ${day.id !== PLAN_DAYS[PLAN_DAYS.length - 1].id
+              ? '<button type="button" class="btn-ghost" id="nextDayBtn">Qua ngày tiếp →</button>'
+              : ''}
+          </div>
+        ` : '';
+
+        const chunksHtml = dState.chunks.length === 0
+          ? '<div class="empty-hint">Chưa có cụm từ nào cho ngày này. Nhặt 3–5 cụm ngay sau khi nghe!</div>'
+          : `<div class="chunk-pills">${dState.chunks.map((c) => `
+              <div class="chunk-item">
+                <div>
+                  <span class="chunk-phrase">${escapeHtml(c.phrase)}</span>
+                  ${c.meaning ? `<span class="chunk-meaning">— ${escapeHtml(c.meaning)}</span>` : ''}
+                </div>
+                <button type="button" class="chunk-del" data-del-chunk="${escapeHtml(c.id)}" aria-label="Xóa cụm từ">×</button>
+              </div>
+            `).join('')}</div>`;
+
+        const container = document.getElementById('focusMain');
+        container.innerHTML = `
+          <section class="card">
+            <div class="day-header">
+              <div>
+                <div class="day-badges">
+                  <span class="badge">${escapeHtml(day.clipBadge)}</span>
+                  <span class="badge neutral">${prog.doneCount} / ${prog.total} việc</span>
+                  ${day.isHoliday ? '<span class="badge holiday">Dịp lễ</span>' : ''}
+                </div>
+                <h1 class="day-title">${escapeHtml(day.fullDate)}</h1>
+                <p class="day-subtitle">${escapeHtml(day.subtitle)}</p>
+              </div>
+              <button type="button" id="busyModeBtn" class="busy-toggle ${dState.busyMode ? 'active' : ''}">
+                <span>⚡</span>
+                <span>Chế độ ngày bận (10p)</span>
+              </button>
+            </div>
+
+            ${dState.busyMode ? `
+              <div class="busy-banner">
+                <span>⚡</span>
+                <span>Đang bật chế độ tối thiểu 10 phút: hoàn thành 2 bước dưới đây vẫn giữ nguyên chuỗi Streak ngày!</span>
+              </div>
+            ` : ''}
+
+            <div class="task-list">
+              ${tasksHtml}
+            </div>
+
+            ${completeBannerHtml}
+          </section>
+
+          <section class="card">
+            <div class="section-title">
+              <span>📝 Nhật ký ngày ${day.dateShort}</span>
+              <span class="section-sub">Tự động lưu khi gõ</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="clipInput">Tên hoặc đường link clip Shadowing</label>
+              <div class="clip-row">
+                <input id="clipInput" class="input" type="text" placeholder="${escapeHtml(day.clipPlaceholder)}" value="${escapeHtml(dState.clip)}">
+                ${safeUrl ? `<a id="openClipLink" class="open-clip-btn" href="${escapeHtml(dState.clip.trim())}" target="_blank" rel="noopener noreferrer">Mở clip ↗</a>` : ''}
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="chunkPhraseInput">
+                <span>Cụm từ nhặt được hôm nay</span>
+                <span class="section-sub">${dState.chunks.length} cụm</span>
+              </label>
+              <form id="chunkForm" class="chunk-form">
+                <input id="chunkPhraseInput" class="input" type="text" placeholder="Cụm tiếng Anh (VD: slip my mind)" required>
+                <input id="chunkMeaningInput" class="input" type="text" placeholder="Nghĩa / ngữ cảnh (tùy chọn)">
+                <button class="btn-primary" type="submit">+ Thêm</button>
+              </form>
+              ${chunksHtml}
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="notesInput">Chỗ còn khựng / ghi chú nhanh</label>
+              <textarea id="notesInput" class="textarea" placeholder="VD: Bị trượt chỗ 'what are you gonna do', nói 2p còn hay lặp 'actually'...">${escapeHtml(dState.notes)}</textarea>
+            </div>
+          </section>
+
+          ${day.id === '2027-01-03' ? buildSummaryCardHtml() : ''}
+        `;
+
+        // Bind events inside Focus view
+        container.querySelector('#busyModeBtn').addEventListener('click', () => {
+          dState.busyMode = !dState.busyMode;
+          saveState();
+          renderAll();
+          showToast(dState.busyMode ? 'Đã bật chế độ ngày bận (10 phút).' : 'Đã quay lại kế hoạch đầy đủ.');
+        });
+
+        container.querySelectorAll('.task-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const wasDone = getDayProgress(day.id).completed;
+            const key = btn.dataset.taskKey;
+            dState.checks[key] = !dState.checks[key];
+            const isNowDone = getDayProgress(day.id).completed;
+            saveState();
+            renderAll();
+            if (!wasDone && isNowDone) {
+              launchConfetti();
+              showToast('Tuyệt vời! Bạn đã hoàn thành trọn ngày (+20 XP)!');
+            }
+          });
+        });
+
+        const nextBtn = container.querySelector('#nextDayBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            const idx = PLAN_DAYS.findIndex((d) => d.id === day.id);
+            if (idx < PLAN_DAYS.length - 1) {
+              state.selectedDayId = PLAN_DAYS[idx + 1].id;
+              saveState(true);
+              renderAll();
+            }
+          });
+        }
+
+        const clipInput = container.querySelector('#clipInput');
+        clipInput.addEventListener('input', () => {
+          dState.clip = clipInput.value;
+          saveState();
+          const row = clipInput.parentElement;
+          const existing = row.querySelector('#openClipLink');
+          if (isSafeHttpUrl(dState.clip)) {
+            if (existing) {
+              existing.href = dState.clip.trim();
+            } else {
+              const a = document.createElement('a');
+              a.id = 'openClipLink';
+              a.className = 'open-clip-btn';
+              a.href = dState.clip.trim();
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.textContent = 'Mở clip ↗';
+              row.appendChild(a);
+            }
+          } else if (existing) {
+            existing.remove();
+          }
+        });
+
+        const notesInput = container.querySelector('#notesInput');
+        notesInput.addEventListener('input', () => {
+          dState.notes = notesInput.value;
+          saveState();
+        });
+
+        const chunkForm = container.querySelector('#chunkForm');
+        chunkForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const phraseEl = container.querySelector('#chunkPhraseInput');
+          const meanEl = container.querySelector('#chunkMeaningInput');
+          const phrase = phraseEl.value.trim();
+          const meaning = meanEl.value.trim();
+          if (!phrase) return;
+          dState.chunks.push({
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            phrase,
+            meaning,
+            mastered: false
+          });
+          saveState();
+          renderAll();
+          const refocus = document.getElementById('chunkPhraseInput');
+          if (refocus) refocus.focus();
+          showToast('Đã lưu cụm từ mới!');
+        });
+
+        container.querySelectorAll('[data-del-chunk]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.delChunk;
+            dState.chunks = dState.chunks.filter((c) => c.id !== id);
+            saveState();
+            renderAll();
+          });
+        });
+
+        if (day.id === '2027-01-03') {
+          bindSummaryEvents(container);
+        }
+
+        // Sync channels collapse state
+        const body = document.getElementById('channelsBody');
+        const toggleBtn = document.getElementById('toggleChannelsBtn');
+        body.classList.toggle('hidden', !state.channelsOpen);
+        toggleBtn.textContent = state.channelsOpen ? 'Thu gọn' : 'Mở rộng';
+      }
+
+      function renderOverviewView() {
+        const container = document.getElementById('overviewView');
+        const cardsHtml = PLAN_DAYS.map((d) => {
+          const dState = state.days[d.id];
+          const prog = getDayProgress(d.id);
+          const pct = Math.round((prog.doneCount / prog.total) * 100);
+          const tasks = getDayTasks(d.id);
+          let statusLabel = `${prog.doneCount}/${prog.total}`;
+          let cardCls = '';
+          if (prog.completed && prog.busyMode) {
+            statusLabel = '⚡ Bản 10p';
+            cardCls = 'busy-done';
+          } else if (prog.completed) {
+            statusLabel = '✅ Xong';
+            cardCls = 'done';
+          }
+
+          return `
+            <button type="button" class="ov-card ${cardCls}" data-jump-day="${d.id}">
+              <div class="ov-head">
+                <span class="ov-day">${d.dow} · ${d.dateShort}</span>
+                <span class="ov-status">${statusLabel}</span>
+              </div>
+              <div style="font-size: 12px; color: var(--accent); font-weight: 700;">${escapeHtml(d.clipBadge)}</div>
+              <div class="ov-mini-bar"><div class="ov-mini-fill" style="width:${pct}%"></div></div>
+              <div class="ov-tasks">
+                ${tasks.map((t) => `<div>${dState.checks[t.key] ? '☑' : '☐'} ${escapeHtml(t.name)}</div>`).join('')}
+              </div>
+              <div class="ov-foot">
+                <span>${dState.chunks.length} cụm đã lưu</span>
+                <span>Mở ngày →</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="overview-grid">${cardsHtml}</div>
+          ${buildSummaryCardHtml()}
+        `;
+
+        container.querySelectorAll('[data-jump-day]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDayId = btn.dataset.jumpDay;
+            state.view = 'focus';
+            saveState(true);
+            renderAll();
+          });
+        });
+
+        bindSummaryEvents(container);
+      }
+
+      function renderChunksView() {
+        const container = document.getElementById('chunksView');
+        const allChunks = [];
+        PLAN_DAYS.forEach((d) => {
+          state.days[d.id].chunks.forEach((c) => {
+            allChunks.push({ ...c, dayId: d.id, dayLabel: `${d.dow} ${d.dateShort}` });
+          });
+        });
+
+        const masteredCount = allChunks.filter((c) => c.mastered).length;
+        const learningCount = allChunks.length - masteredCount;
+        const filtered = allChunks.filter((c) => {
+          if (chunkFilter === 'learning') return !c.mastered;
+          if (chunkFilter === 'mastered') return Boolean(c.mastered);
+          return true;
+        });
+
+        const cardsHtml = filtered.length === 0
+          ? `<div class="card" style="text-align:center; padding: 36px 20px;">
+               <div style="font-size: 28px; margin-bottom: 8px;">🗂️</div>
+               <div style="font-weight: 700; margin-bottom: 4px;">${allChunks.length === 0 ? 'Kho cụm từ đang trống' : 'Không có cụm nào trong mục lọc này'}</div>
+               <div style="font-size: 13px; color: var(--text-subtle); margin-bottom: 14px;">
+                 ${allChunks.length === 0 ? 'Hãy thêm 3–5 cụm hay mỗi ngày trong tab Tập trung từng ngày để ôn flashcard tại đây.' : 'Đổi bộ lọc sang "Tất cả" để xem toàn bộ.'}
+               </div>
+               ${allChunks.length === 0 ? '<button type="button" class="btn-primary" id="goFocusFromChunks">Về ngày đang học</button>' : ''}
+             </div>`
+          : `<div class="flashcard-grid">${filtered.map((c) => {
+              const revealed = revealedChunks.has(c.id);
+              return `
+                <article class="flashcard ${c.mastered ? 'mastered' : ''}" data-flip-id="${escapeHtml(c.id)}">
+                  <div>
+                    <div class="fc-day-tag">
+                      <span>${escapeHtml(c.dayLabel)}</span>
+                      <span>${c.mastered ? 'Đã thuộc' : 'Bấm để xem nghĩa'}</span>
+                    </div>
+                    <div class="fc-term" style="margin-top: 8px;">${escapeHtml(c.phrase)}</div>
+                    <div class="fc-meaning ${revealed ? '' : 'hidden-mean'}">
+                      ${revealed
+                        ? (c.meaning ? escapeHtml(c.meaning) : 'Chưa ghi nghĩa — hãy tự đặt 1 câu ví dụ!')
+                        : 'Nhấn để lật nghĩa / tự kiểm tra'}
+                    </div>
+                  </div>
+                  <div class="fc-actions">
+                    <button type="button" class="master-btn ${c.mastered ? 'on' : ''}" data-master-day="${c.dayId}" data-master-id="${escapeHtml(c.id)}">
+                      ${c.mastered ? '✓ Đã thuộc' : 'Đánh dấu thuộc'}
+                    </button>
+                    <button type="button" class="chunk-del" data-rm-day="${c.dayId}" data-rm-id="${escapeHtml(c.id)}" aria-label="Xóa cụm từ">×</button>
+                  </div>
+                </article>
+              `;
+            }).join('')}</div>`;
+
+        container.innerHTML = `
+          <div class="chunks-toolbar">
+            <div>
+              <h2 style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em;">Kho cụm từ SRS (đọc to 5 phút/ngày)</h2>
+              <div style="font-size: 12.5px; color: var(--text-subtle);">Tự động gom từ cả 9 ngày · ${masteredCount}/${allChunks.length} cụm đã thuộc</div>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill ${chunkFilter === 'all' ? 'active' : ''}" data-filter="all">Tất cả (${allChunks.length})</button>
+              <button type="button" class="filter-pill ${chunkFilter === 'learning' ? 'active' : ''}" data-filter="learning">Đang học (${learningCount})</button>
+              <button type="button" class="filter-pill ${chunkFilter === 'mastered' ? 'active' : ''}" data-filter="mastered">Đã thuộc (${masteredCount})</button>
+            </div>
+          </div>
+          ${cardsHtml}
+        `;
+
+        container.querySelectorAll('.filter-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            chunkFilter = btn.dataset.filter;
+            renderChunksView();
+          });
+        });
+
+        const goBtn = container.querySelector('#goFocusFromChunks');
+        if (goBtn) {
+          goBtn.addEventListener('click', () => {
+            state.view = 'focus';
+            saveState(true);
+            renderAll();
+          });
+        }
+
+        container.querySelectorAll('.flashcard').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            const id = card.dataset.flipId;
+            if (revealedChunks.has(id)) revealedChunks.delete(id);
+            else revealedChunks.add(id);
+            renderChunksView();
+          });
+        });
+
+        container.querySelectorAll('[data-master-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const dId = btn.dataset.masterDay;
+            const cId = btn.dataset.masterId;
+            const target = state.days[dId].chunks.find((x) => x.id === cId);
+            if (target) {
+              target.mastered = !target.mastered;
+              saveState();
+              renderAll();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-rm-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const dId = btn.dataset.rmDay;
+            const cId = btn.dataset.rmId;
+            state.days[dId].chunks = state.days[dId].chunks.filter((x) => x.id !== cId);
+            revealedChunks.delete(cId);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // Timer UI helpers
+      function renderTimer() {
+        const mm = String(Math.floor(timerRemainingSec / 60)).padStart(2, '0');
+        const ss = String(timerRemainingSec % 60).padStart(2, '0');
+        const disp = document.getElementById('timerDisplay');
+        disp.textContent = `${mm}:${ss}`;
+        disp.classList.toggle('running', timerRunning);
+        disp.classList.toggle('finished', timerFinished);
+
+        const totalSec = timerPresetMin * 60;
+        const pct = totalSec > 0 ? ((totalSec - timerRemainingSec) / totalSec) * 100 : 0;
+        document.getElementById('timerProgressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+        document.getElementById('timerToggleBtn').textContent = timerRunning ? 'Tạm dừng' : (timerFinished ? 'Chạy lại' : 'Bắt đầu');
+
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.minutes) === timerPresetMin);
+        });
+      }
+
+      function stopTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+      }
+
+      function startTimer() {
+        if (timerFinished || timerRemainingSec <= 0) {
+          timerRemainingSec = timerPresetMin * 60;
+          timerFinished = false;
+        }
+        timerRunning = true;
+        document.getElementById('timerStatus').textContent = 'Đang chạy... tập trung nói to nhé!';
+        renderTimer();
+        timerInterval = setInterval(() => {
+          timerRemainingSec -= 1;
+          if (timerRemainingSec <= 0) {
+            timerRemainingSec = 0;
+            stopTimer();
+            timerFinished = true;
+            document.getElementById('timerStatus').textContent = 'Hết giờ! Đánh dấu xong nhiệm vụ nào.';
+            playChime();
+            showToast('Hết giờ luyện tập!');
+          }
+          renderTimer();
+        }, 1000);
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderHero();
+        renderTabs();
+        renderDayStrip();
+        if (state.view === 'focus') renderFocusView();
+        else if (state.view === 'overview') renderOverviewView();
+        else if (state.view === 'chunks') renderChunksView();
+        renderTimer();
+      }
+
+      // Bind static controls once
+      document.getElementById('darkModeBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState(true);
+        applyTheme();
+      });
+
+      document.querySelectorAll('.view-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.view = tab.dataset.view;
+          saveState(true);
+          renderAll();
+        });
+      });
+
+      document.getElementById('toggleChannelsBtn').addEventListener('click', () => {
+        state.channelsOpen = !state.channelsOpen;
+        saveState(true);
+        document.getElementById('channelsBody').classList.toggle('hidden', !state.channelsOpen);
+        document.getElementById('toggleChannelsBtn').textContent = state.channelsOpen ? 'Thu gọn' : 'Mở rộng';
+      });
+
+      // Show notice when opened inside a sandboxed Preview iframe
+      try {
+        if (window.self !== window.top) {
+          document.getElementById('previewNotice').classList.remove('hidden');
+        }
+      } catch {
+        document.getElementById('previewNotice').classList.remove('hidden');
+      }
+
+      document.querySelectorAll('[data-copy-url]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.copyUrl;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(
+              () => showToast('Đã copy link kênh!'),
+              () => {
+                window.prompt('Copy link kênh YouTube:', url);
+              }
+            );
+          } else {
+            window.prompt('Copy link kênh YouTube:', url);
+          }
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          timerPresetMin = Number(btn.dataset.minutes);
+          timerRemainingSec = timerPresetMin * 60;
+          timerFinished = false;
+          document.getElementById('timerStatus').textContent = `Đã chọn ${timerPresetMin} phút. Bấm Bắt đầu để chạy.`;
+          renderTimer();
+        });
+      });
+
+      document.getElementById('timerToggleBtn').addEventListener('click', () => {
+        if (timerRunning) {
+          stopTimer();
+          document.getElementById('timerStatus').textContent = 'Đã tạm dừng.';
+          renderTimer();
+        } else {
+          startTimer();
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        timerRemainingSec = timerPresetMin * 60;
+        timerFinished = false;
+        document.getElementById('timerStatus').textContent = 'Đã đặt lại đồng hồ.';
+        renderTimer();
+      });
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `english-sprint-9-ngay-${detectDefaultDayId()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã xuất file sao lưu JSON.');
+      });
+
+      document.getElementById('importBtn').addEventListener('click', () => {
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || '{}'));
+            if (!data || typeof data !== 'object' || !data.days) {
+              throw new Error('invalid');
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            state = loadState();
+            renderAll();
+            showToast('Đã nhập dữ liệu sao lưu thành công!');
+          } catch {
+            showToast('File JSON không hợp lệ.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        if (!confirm('Xóa toàn bộ tiến độ và cụm từ đã lưu trên trình duyệt?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        const keepDark = state.darkMode;
+        state = createDefaultState();
+        state.darkMode = keepDark;
+        saveState();
+        renderAll();
+        showToast('Đã đặt lại tiến độ về ban đầu.');
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

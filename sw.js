@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcard-pwa-v7';
+const CACHE_NAME = 'flashcard-pwa-v10';
 
 const ASSETS = [
   './',
@@ -14,7 +14,11 @@ const ASSETS = [
   './js/srs.js',
   './js/image-occlusion.js',
   './js/study.js',
-  './js/importer.js'
+  './js/importer.js',
+  './decks/ta-ump-tuan1-tim-mach-ho-hap.json',
+  './decks/ta-ump-tuan2-tieu-hoa-nha-khoa.json',
+  './ump-roadmap.html',
+  './english-sprint.html'
 ];
 
 self.addEventListener('install', (event) => {

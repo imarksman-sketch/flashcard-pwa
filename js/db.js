@@ -953,6 +953,16 @@ const BUILT_IN_DECKS = [
     flagKey: 'flashcard_pwa_builtin_tien_dinh_2026_v2_img',
     deckId: 'deck_tien_dinh_thay_quang_2026',
     url: './decks/tien-dinh-thay-quang-2026.json'
+  },
+  {
+    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan1_v1',
+    deckId: 'deck_ta_ump_tuan1_tim_mach_ho_hap',
+    url: './decks/ta-ump-tuan1-tim-mach-ho-hap.json'
+  },
+  {
+    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan2_v1',
+    deckId: 'deck_ta_ump_tuan2_tieu_hoa_nha_khoa',
+    url: './decks/ta-ump-tuan2-tieu-hoa-nha-khoa.json'
   }
 ];
 

@@ -1,0 +1,372 @@
+{
+  "app": "FlashCardPWA",
+  "version": 1,
+  "exportedAt": "2026-12-26T11:15:00+07:00",
+  "scope": "deck",
+  "folders": [
+    {
+      "id": "fld_ta_ump",
+      "name": "TA Khám chữa bệnh UMP",
+      "color": "#10B981",
+      "createdAt": 1798258500000
+    }
+  ],
+  "decks": [
+    {
+      "id": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "folderId": "fld_ta_ump",
+      "name": "Tuần 1: Tim mạch – Hô hấp & Speaking Part 2 (UMP)",
+      "description": "15 thẻ trọng tâm Tuần 1: 10 thuật ngữ Tim mạch – Hô hấp theo bộ 3 (Medical term + IPA ↔ Triệu chứng ↔ Layman's term) và 5 thẻ phá băng Speaking Part 2 ('What's your major?') + câu bị động Writing.",
+      "createdAt": 1798258500000,
+      "updatedAt": 1798258500000
+    }
+  ],
+  "cards": [
+    {
+      "id": "card_ump_w1_01",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng tắc nghẽn đột ngột dòng máu nuôi cơ tim gây hoại tử cơ tim, thường đau ngực trái đè ép lan tay trái.",
+      "backText": "Myocardial infarction (MI)\n/ˌmaɪ.əˈkɑːr.di.əl ɪnˈfɑːrk.ʃən/\n• Nghĩa: Nhồi máu cơ tim\n• Layman's term: heart attack\n• Câu mẫu: \"The tests show that a blood vessel to your heart was blocked, which is called a heart attack.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500001,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_02",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng áp lực máu trong động mạch tăng cao kéo dài.",
+      "backText": "Hypertension\n/ˌhaɪ.pərˈten.ʃən/\n• Nghĩa: Tăng huyết áp\n• Layman's term: high blood pressure\n• Câu mẫu: \"High blood pressure often has no symptoms, so taking your medication daily is very important.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500002,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_03",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nCảm giác hụt hơi, khó thở, thở không đủ khí (gốc từ dys- + -pnea).",
+      "backText": "Dyspnea\n/dɪspˈniː.ə/\n• Nghĩa: Khó thở\n• Layman's term: shortness of breath / trouble breathing\n• Câu mẫu: \"Please come back to the emergency room immediately if you develop shortness of breath.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500003,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_04",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nKhó thở xuất hiện hoặc tăng lên khi nằm đầu bằng, giảm khi ngồi dậy hoặc kê cao gối (thường gặp trong suy tim).",
+      "backText": "Orthopnea\n/ɔːrˈθɒp.ni.ə/\n• Nghĩa: Khó thở khi nằm đầu bằng\n• Layman's term: shortness of breath when lying flat\n• Câu mẫu: \"How many pillows do you need to sleep comfortably at night?\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500004,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_05",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nCơn đau tức hoặc bóp nghẹt vùng ngực do giảm lưu lượng máu nuôi cơ tim (thường khởi phát khi gắng sức).",
+      "backText": "Angina pectoris\n/ænˈdʒaɪ.nə ˈpek.tər.ɪs/\n• Nghĩa: Đau thắt ngực\n• Layman's term: chest pain or tightness caused by reduced blood flow to the heart\n• Câu mẫu: \"Does the chest tightness go away when you stop walking and rest?\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500005,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_06",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nCảm giác tim đập nhanh, đập mạnh, thình thịch hoặc hẫng nhịp trong lồng ngực.",
+      "backText": "Palpitations\n/ˌpæl.pɪˈteɪ.ʃənz/\n• Nghĩa: Đánh trống ngực / hồi hộp\n• Layman's term: a feeling that your heart is racing, pounding, or skipping a beat\n• Câu mẫu: \"Do you ever feel like your heart is racing or skipping a beat?\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500006,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_07",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên cặp thuật ngữ y khoa & cách nói dễ hiểu (đọc to 3 lần):\nNhịp tim nhanh (>100 lần/phút) đối lập với nhịp tim chậm (<60 lần/phút) khi nghỉ ở người lớn.",
+      "backText": "Tachycardia vs. Bradycardia\n/ˌtæk.ɪˈkɑːr.di.ə/ vs /ˌbræd.ɪˈkɑːr.di.ə/\n• Nghĩa: Nhịp tim nhanh (>100 l/p) vs chậm (<60 l/p)\n• Layman's term: fast heartbeat vs. slow heartbeat\n• Câu mẫu: \"Your pulse is slightly fast today, so we will check an ECG to make sure the rhythm is regular.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500007,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_08",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng ho khạc ra máu từ đường hô hấp dưới (gốc từ hemo- + -ptysis).",
+      "backText": "Hemoptysis\n/hɪˈmɒp.tɪ.sɪs/\n• Nghĩa: Ho ra máu\n• Layman's term: coughing up blood\n• Câu mẫu: \"Have you noticed any blood when you cough?\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500008,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_09",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng ứ đọng dịch bất thường trong mô kẽ và phế nang của phổi, gây khó thở nặng.",
+      "backText": "Pulmonary edema\n/ˈpʊl.mə.ner.i ɪˈdiː.mə/\n• Nghĩa: Phù phổi\n• Layman's term: fluid build-up in the lungs\n• Câu mẫu: \"There is some fluid build-up in your lungs, so we will give you medicine to help remove it.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500009,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_10",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nÂm thanh rít cao khi thở ra do hẹp đường dẫn khí (điển hình trong hen phế quản, COPD).",
+      "backText": "Wheezing\n/ˈwiː.zɪŋ/\n• Nghĩa: Khò khè / thở rít\n• Layman's term: a high-pitched whistling sound when breathing out\n• Câu mẫu: \"When I listen to your chest, I can hear a whistling sound, which means your airways are narrowed.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500010,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_11",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Speaking Part 2 — Nói to thành tiếng (không nhìn mặt sau):\n\"What's your major?\" (Mở đầu 2–3 câu giới thiệu chuyên ngành Tai Mũi Họng).",
+      "backText": "\"I am specializing in Otorhinolaryngology, commonly known as ENT—ear, nose, and throat medicine. Currently, I am pursuing my Master's degree at the University of Medicine and Pharmacy at Ho Chi Minh City.\"\n\n💡 Từ khóa nhớ nhanh: Otorhinolaryngology (ENT) → Master's degree → UMP HCMC.\n(Luyện đọc trôi chảy & ghi âm 20–30 giây.)",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500011,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_12",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Speaking Part 2 — Nói to thành tiếng (30–40 giây):\nMô tả công việc lâm sàng hằng ngày của bạn (khám ngoại trú, nội soi, theo dõi nội trú, trực cấp cứu).",
+      "backText": "\"In my daily clinical practice, I see outpatients with common conditions such as sinusitis, otitis media, and epistaxis. I frequently perform ENT endoscopy to examine the nasal cavity, pharynx, and larynx. Besides that, I follow up with inpatients after surgery and take emergency shifts.\"\n\n💡 Gợi ý ghi âm: Nói chậm rõ, nhấn vào 4 động từ: see outpatients → perform ENT endoscopy → follow up → take emergency shifts.",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500012,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_13",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Speaking Part 2 — Nói to thành tiếng (20–30 giây):\nTại sao bạn chọn chuyên ngành này & mục tiêu dùng tiếng Anh trong khám chữa bệnh?",
+      "backText": "\"I chose ENT because it combines both medical management and delicate surgical procedures. Improving my medical English helps me communicate clearly with international patients and keep up with updated clinical guidelines.\"\n\n💡 Từ khóa nhớ nhanh: medical + surgical → communicate clearly → international patients → updated guidelines.",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500013,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_14",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Writing (Bị động y khoa) — Dịch nhanh sang tiếng Anh:\n\"Bệnh nhân nhập viện vì đau ngực cấp và được chẩn đoán nhồi máu cơ tim.\"",
+      "backText": "• Mẫu chuẩn: \"was admitted to the hospital with... / was diagnosed with...\"\n• Câu hoàn chỉnh: \"The patient was admitted to the hospital with acute chest pain and was diagnosed with myocardial infarction.\"\n\n💡 Lưu ý ngữ pháp: luôn đi kèm giới từ WITH sau admitted ... with và diagnosed with.",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500014,
+      "updatedAt": 1798258500000
+    },
+    {
+      "id": "card_ump_w1_15",
+      "deckId": "deck_ta_ump_tuan1_tim_mach_ho_hap",
+      "type": "basic",
+      "frontText": "Writing (Bị động y khoa) — Dịch nhanh sang tiếng Anh:\n\"Bệnh nhân được kê đơn thuốc hạ huyết áp, được khuyên tránh ăn mặn và nên đi khám ngay nếu bị khó thở.\"",
+      "backText": "• Mẫu chuẩn: \"was prescribed... / is advised to avoid... / should seek immediate medical attention if...\"\n• Câu hoàn chỉnh: \"The patient was prescribed antihypertensive medication, is advised to avoid high-salt foods, and should seek immediate medical attention if shortness of breath develops.\"",
+      "frontImageId": null,
+      "backImageId": null,
+      "occlusionGroupId": null,
+      "occlusionImageId": null,
+      "masks": [],
+      "activeMaskId": null,
+      "srs": {
+        "interval": 0,
+        "easeFactor": 2.5,
+        "repetitions": 0,
+        "dueDate": 1798258500000,
+        "lapses": 0,
+        "lastReviewed": null
+      },
+      "createdAt": 1798258500015,
+      "updatedAt": 1798258500000
+    }
+  ],
+  "media": []
+}
