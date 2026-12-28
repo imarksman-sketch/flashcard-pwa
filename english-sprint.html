@@ -1843,7 +1843,7 @@
           dateShort: '28/12',
           fullDate: 'Thứ 2, 28/12/2026',
           clipBadge: 'Clip #1 · Ngày 1/2 · 0.9x',
-          clipPlaceholder: 'Tên hoặc link clip #1 (Vanessa / Matt D\'Avella)',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Làm quen nhịp nối âm và ghi âm mốc xuất phát ngày đầu.',
           isHoliday: false,
           tasks: [
@@ -1884,7 +1884,7 @@
           dateShort: '29/12',
           fullDate: 'Thứ 3, 29/12/2026',
           clipBadge: 'Clip #1 · Ngày 2/2 · 1.0x',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #1 (tùy chọn link)',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Tăng tốc lên 1.0x và luyện phản xạ hội thoại ngắn với AI Voice.',
           isHoliday: false,
           tasks: [
@@ -1925,7 +1925,7 @@
           dateShort: '30/12',
           fullDate: 'Thứ 4, 30/12/2026',
           clipBadge: 'Clip #2 · Ngày 1/2 · 0.9x',
-          clipPlaceholder: 'Tên hoặc link clip #2 (Rachel\'s English)',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Giải mã các kiểu nối âm và giảm âm thường gặp nhất.',
           isHoliday: false,
           tasks: [
@@ -1966,7 +1966,7 @@
           dateShort: '31/12',
           fullDate: 'Thứ 5, 31/12/2026',
           clipBadge: 'Clip #2 · Ngày 2/2 · 1.0x',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #2 (tùy chọn link)',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Ngày cuối năm: bắt ngữ điệu lên xuống, bận thì bật chế độ 10p.',
           isHoliday: true,
           tasks: [
@@ -2007,7 +2007,7 @@
           dateShort: '01/01',
           fullDate: 'Thứ 6, 01/01/2027',
           clipBadge: 'Nghỉ lễ · Phiên bản nhẹ',
-          clipPlaceholder: 'Nghe lại Clip #1 & #2 không nhìn CC',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Ngày đầu năm mới: kiểm tra nhẹ tai nghe để giữ nhịp.',
           isHoliday: true,
           tasks: [
@@ -2052,7 +2052,7 @@
           dateShort: '02/01',
           fullDate: 'Thứ 7, 02/01/2027',
           clipBadge: 'Clip #3 · Ngày 1/2 · 0.9x',
-          clipPlaceholder: 'Tên hoặc link clip #3 (All Ears English / chủ đề thích)',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Chuyển sang hội thoại 2 người hoặc chủ đề đúng sở thích.',
           isHoliday: false,
           tasks: [
@@ -2093,7 +2093,7 @@
           dateShort: '03/01',
           fullDate: 'Chủ nhật, 03/01/2027',
           clipBadge: 'Clip #3 · Ngày 2/2 & Tổng kết',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #3 + nghe lại Clip #2',
+          clipPlaceholder: 'Ví dụ: 01:20 – 03:00 (hoặc dán link clip khác nếu đổi)',
           subtitle: 'Kết thúc tuần 1: đo tiến bộ bằng bản ghi âm đối chiếu.',
           isHoliday: false,
           tasks: [
@@ -2585,7 +2585,7 @@
             </div>
             <div class="grouped-card">
               <div class="form-row">
-                <label class="form-label" for="clipInput">Tên hoặc link clip Shadowing</label>
+                <label class="form-label" for="clipInput">Đoạn đã luyện (timestamp)</label>
                 <div class="clip-row">
                   <input id="clipInput" class="field-input" type="text" placeholder="${escapeHtml(day.clipPlaceholder)}" value="${escapeHtml(dState.clip)}">
                   ${safeUrl ? `<a id="openClipLink" class="pill-link" href="${escapeHtml(dState.clip.trim())}" target="_blank" rel="noopener noreferrer">Mở ↗</a>` : ''}
