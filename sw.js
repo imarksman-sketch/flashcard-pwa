@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcard-pwa-v22';
+const CACHE_NAME = 'flashcard-pwa-v23';
 
 const ASSETS = [
   './',
@@ -24,7 +24,15 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((url) =>
+          fetch(new Request(url, { cache: 'reload' }))
+            .then((res) => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -51,7 +59,7 @@ self.addEventListener('fetch', (event) => {
   // Network-first: luôn ưu tiên lấy bản mới nhất khi có mạng (tránh kẹt bản cũ),
   // chỉ dùng cache khi mất mạng (offline).
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.status === 200 && response.type === 'basic') {
           const copy = response.clone();
@@ -60,7 +68,7 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() =>
-        caches.match(event.request).then((cached) => {
+        caches.match(event.request, { ignoreSearch: true }).then((cached) => {
           if (cached) return cached;
           if (event.request.mode === 'navigate') {
             return caches.match('./index.html');
