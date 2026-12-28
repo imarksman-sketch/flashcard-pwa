@@ -649,6 +649,7 @@
       padding: 15px 20px;
       width: 100%;
       text-align: left;
+      cursor: pointer;
       transition: background-color 0.14s ease;
     }
 
@@ -754,6 +755,40 @@
       font-size: 12px;
       color: var(--text-tertiary);
       line-height: 1.42;
+    }
+
+    .task-clips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .task-clip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .task-clip-link:hover {
+      background: var(--blue);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .task-clip-link svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     .day-done-bar {
@@ -1793,6 +1828,12 @@
         </svg>
       `;
 
+      const PLAY_SVG = `
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M4.5 2.7a.8.8 0 0 1 1.2-.7l8.2 5.3a.8.8 0 0 1 0 1.4l-8.2 5.3a.8.8 0 0 1-1.2-.7V2.7z"></path>
+        </svg>
+      `;
+
       const PLAN_DAYS = [
         {
           id: '2026-12-28',
@@ -1810,8 +1851,14 @@
               key: 'shadowing',
               name: 'Shadowing — Clip #1 (0.9x)',
               duration: '10–15p',
-              desc: 'Chọn 1 đoạn 1–2p trên Speak English With Vanessa hoặc Matt D\'Avella. Nghe không CC, bật CC soi chỗ trượt âm rồi nhại ở 0.9x.',
-              hint: 'Dừng lại mỗi câu, nhại đúng chỗ nối âm hoặc lướt giọng.'
+              desc: 'Mở sẵn Clip #1 (Speak English With Vanessa). Nghe 1–2 phút không CC, bật CC soi chỗ trượt âm rồi nhại ở 0.9x.',
+              hint: 'Dừng lại mỗi câu, nhại đúng chỗ nối âm hoặc lướt giọng.',
+              clips: [
+                {
+                  label: 'Clip #1: Just Listen and Repeat · Vanessa',
+                  url: 'https://www.youtube.com/watch?v=l8YUAtZjxIo'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -1846,7 +1893,13 @@
               name: 'Shadowing — Clip #1 (1.0x)',
               duration: '10–15p',
               desc: 'Giảm dần nhìn CC, nhại lại đúng đoạn Clip #1 hôm qua ở tốc độ 1.0x cho trơn miệng.',
-              hint: 'Trượt câu nào thì tua lại câu đó 3 lần trước khi đi tiếp.'
+              hint: 'Trượt câu nào thì tua lại câu đó 3 lần trước khi đi tiếp.',
+              clips: [
+                {
+                  label: 'Mở lại Clip #1 · Vanessa',
+                  url: 'https://www.youtube.com/watch?v=l8YUAtZjxIo'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -1880,8 +1933,14 @@
               key: 'shadowing',
               name: 'Shadowing — Clip #2 (0.9x)',
               duration: '10–15p',
-              desc: 'Chọn 1 đoạn 1–2p trên Rachel\'s English về nối âm / giảm âm thực tế. Soi transcript rồi nhại ở 0.9x.',
-              hint: 'Để ý các từ nhỏ (to, of, and, you) bị rút gọn.'
+              desc: 'Mở sẵn Clip #2 (Rachel\'s English). Nghe 1–2 phút, soi transcript các chỗ nối âm / giảm âm rồi nhại ở 0.9x.',
+              hint: 'Để ý các từ nhỏ (to, of, and, you) bị rút gọn.',
+              clips: [
+                {
+                  label: 'Clip #2: FAST ENGLISH Survival Guide · Rachel',
+                  url: 'https://www.youtube.com/watch?v=hLgMIwFeE88'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -1916,7 +1975,13 @@
               name: 'Shadowing — Clip #2 (1.0x)',
               duration: '10–15p',
               desc: 'Nhại lại Clip #2 ở 1.0x, tập trung trọng âm câu và ngữ điệu lên xuống.',
-              hint: 'Nếu bận buổi tối, tập sáng hoặc bật chế độ ngày bận (10p).'
+              hint: 'Nếu bận buổi tối, tập sáng hoặc bật chế độ ngày bận (10p).',
+              clips: [
+                {
+                  label: 'Mở lại Clip #2 · Rachel\'s English',
+                  url: 'https://www.youtube.com/watch?v=hLgMIwFeE88'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -1951,7 +2016,17 @@
               name: 'Nghe kiểm tra không phụ đề',
               duration: '10p',
               desc: 'Nghe lại Clip #1 và Clip #2 không nhìn phụ đề, tự ước lượng % bắt được so với ngày đầu.',
-              hint: 'Ghi nhanh % vào mục ghi chú bên dưới.'
+              hint: 'Ghi nhanh % vào mục ghi chú bên dưới.',
+              clips: [
+                {
+                  label: 'Clip #1 · Vanessa',
+                  url: 'https://www.youtube.com/watch?v=l8YUAtZjxIo'
+                },
+                {
+                  label: 'Clip #2 · Rachel\'s English',
+                  url: 'https://www.youtube.com/watch?v=hLgMIwFeE88'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -1985,8 +2060,14 @@
               key: 'shadowing',
               name: 'Shadowing — Clip #3 (0.9x)',
               duration: '10–15p',
-              desc: 'Chọn 1 đoạn 1–2p trên All Ears English hoặc chủ đề yêu thích trên YouTube bản xứ. Soi CC rồi nhại 0.9x.',
-              hint: 'Chú ý các từ đệm tự nhiên: "Honestly", "You know what", "That makes sense".'
+              desc: 'Mở sẵn Clip #3 (All Ears English). Nghe 1–2 phút hội thoại 2 người, soi CC rồi nhại ở 0.9x.',
+              hint: 'Chú ý các từ đệm tự nhiên: "Honestly", "You know what", "That makes sense".',
+              clips: [
+                {
+                  label: 'Clip #3: 2743 - Just a Sec! · All Ears English',
+                  url: 'https://www.youtube.com/watch?v=ym6ZfMhITpI'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -2021,7 +2102,17 @@
               name: 'Shadowing — Clip #3 (1.0x) + nghe #2',
               duration: '10–15p',
               desc: 'Nhại Clip #3 ở 1.0x và nghe lại Clip #2 không phụ đề để kiểm tra độ nhạy tai.',
-              hint: 'Chú ý những chỗ từng trượt nay nghe rõ hơn.'
+              hint: 'Chú ý những chỗ từng trượt nay nghe rõ hơn.',
+              clips: [
+                {
+                  label: 'Clip #3 · All Ears English',
+                  url: 'https://www.youtube.com/watch?v=ym6ZfMhITpI'
+                },
+                {
+                  label: 'Nghe lại Clip #2 · Rachel\'s English',
+                  url: 'https://www.youtube.com/watch?v=hLgMIwFeE88'
+                }
+              ]
             },
             {
               key: 'speaking',
@@ -2412,9 +2503,18 @@
 
         const tasksHtml = tasks.map((t) => {
           const checked = Boolean(dState.checks[t.key]);
+          const clipsHtml = Array.isArray(t.clips) && t.clips.length > 0
+            ? `<div class="task-clips">${t.clips.map((clip) => `
+                <a class="task-clip-link" href="${escapeHtml(clip.url)}" target="_blank" rel="noopener noreferrer">
+                  ${PLAY_SVG}
+                  <span>${escapeHtml(clip.label)}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              `).join('')}</div>`
+            : '';
           return `
-            <button type="button" class="reminder-row ${dState.busyMode ? 'busy-row' : ''} ${checked ? 'checked' : ''}" data-task-key="${t.key}">
-              <span class="rem-check">${CHECK_SVG}</span>
+            <div class="reminder-row ${dState.busyMode ? 'busy-row' : ''} ${checked ? 'checked' : ''}" data-task-key="${t.key}" role="group">
+              <button type="button" class="rem-check" aria-label="Đánh dấu hoàn thành ${escapeHtml(t.name)}" aria-pressed="${checked}">${CHECK_SVG}</button>
               <span class="rem-content">
                 <span class="rem-top">
                   <span class="rem-title">${escapeHtml(t.name)}</span>
@@ -2422,8 +2522,9 @@
                 </span>
                 <span class="rem-desc">${escapeHtml(t.desc)}</span>
                 <span class="rem-tip">${escapeHtml(t.hint)}</span>
+                ${clipsHtml}
               </span>
-            </button>
+            </div>
           `;
         }).join('');
 
@@ -2521,10 +2622,11 @@
           showToast(dState.busyMode ? 'Đã bật chế độ ngày bận (10p)' : 'Đã về kế hoạch đầy đủ');
         });
 
-        container.querySelectorAll('.reminder-row').forEach((btn) => {
-          btn.addEventListener('click', () => {
+        container.querySelectorAll('.reminder-row').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('a.task-clip-link')) return;
             const wasDone = getDayProgress(day.id).completed;
-            const key = btn.dataset.taskKey;
+            const key = row.dataset.taskKey;
             dState.checks[key] = !dState.checks[key];
             const isNowDone = getDayProgress(day.id).completed;
             saveState();
@@ -2532,6 +2634,12 @@
             if (!wasDone && isNowDone) {
               showToast('Đã hoàn thành nhiệm vụ ngày ' + day.dateShort);
             }
+          });
+        });
+
+        container.querySelectorAll('a.task-clip-link').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.stopPropagation();
           });
         });
 

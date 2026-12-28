@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcard-pwa-v14';
+const CACHE_NAME = 'flashcard-pwa-v15';
 
 const ASSETS = [
   './',
