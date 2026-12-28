@@ -955,12 +955,12 @@ const BUILT_IN_DECKS = [
     url: './decks/tien-dinh-thay-quang-2026.json'
   },
   {
-    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan1_v1',
+    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan1_v2',
     deckId: 'deck_ta_ump_tuan1_tim_mach_ho_hap',
     url: './decks/ta-ump-tuan1-tim-mach-ho-hap.json'
   },
   {
-    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan2_v1',
+    flagKey: 'flashcard_pwa_builtin_ta_ump_tuan2_v2',
     deckId: 'deck_ta_ump_tuan2_tieu_hoa_nha_khoa',
     url: './decks/ta-ump-tuan2-tieu-hoa-nha-khoa.json'
   }

@@ -1,7 +1,7 @@
 {
   "app": "FlashCardPWA",
   "version": 1,
-  "exportedAt": "2026-12-26T11:20:00+07:00",
+  "exportedAt": "2026-12-28T14:40:00+07:00",
   "scope": "deck",
   "folders": [
     {
@@ -15,10 +15,10 @@
     {
       "id": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "folderId": "fld_ta_ump",
-      "name": "Tuần 2: Tiêu hóa – Nha khoa & Tư vấn bệnh nhân (UMP)",
-      "description": "15 thẻ trọng tâm Tuần 2: 6 thuật ngữ Tiêu hóa, 5 thuật ngữ Nha khoa (Periodontitis, Gingivitis, Dental caries...) và 4 thẻ Speaking giải thích bệnh + Writing câu khuyên bảo / red flags.",
+      "name": "Tuần 2: Tiêu hóa – Nha khoa (UMP)",
+      "description": "13 thẻ siêu gọn: 6 thuật ngữ Tiêu hóa, 5 thuật ngữ Nha khoa (Việt → Thuật ngữ + IPA + Layman) & 2 mẫu câu Writing.",
       "createdAt": 1798258800000,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     }
   ],
   "cards": [
@@ -26,8 +26,8 @@
       "id": "card_ump_w2_01",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng viêm đột ngột của tuyến tụy, gây đau thượng vị dữ dội lan ra sau lưng kèm buồn nôn/nôn.",
-      "backText": "Acute pancreatitis\n/əˈkjuːt ˌpæŋ.kri.əˈtaɪ.tɪs/\n• Nghĩa: Viêm tụy cấp\n• Layman's term: sudden swelling/inflammation of the pancreas\n• Câu mẫu: \"Acute pancreatitis happens when the pancreas becomes suddenly swollen and irritated, often from gallstones or alcohol.\"",
+      "frontText": "Viêm tụy cấp",
+      "backText": "Acute pancreatitis /əˈkjuːt ˌpæŋ.kri.əˈtaɪ.tɪs/\nNói với BN: sudden inflammation of the pancreas",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -43,14 +43,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800001,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_02",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng da và củng mạc mắt ngả màu vàng do tăng bilirubin máu.",
-      "backText": "Jaundice\n/ˈdʒɔːn.dɪs/\n• Nghĩa: Vàng da\n• Layman's term: yellowing of the skin and the whites of the eyes\n• Câu mẫu: \"Have you noticed any yellowing of your skin or the whites of your eyes, or darker urine?\"",
+      "frontText": "Vàng da",
+      "backText": "Jaundice /ˈdʒɔːn.dɪs/\nNói với BN: yellowing of the skin and eyes",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -66,14 +66,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800002,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_03",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nCơn đau nằm ở vùng bụng trên chính giữa (ngay dưới xương ức).",
-      "backText": "Epigastric pain\n/ˌep.ɪˈɡæs.trɪk peɪn/\n• Nghĩa: Đau thượng vị\n• Layman's term: pain in the upper middle part of the stomach\n• Câu mẫu: \"Does the pain in the upper middle part of your stomach get worse after eating?\"",
+      "frontText": "Đau thượng vị",
+      "backText": "Epigastric pain /ˌep.ɪˈɡæs.trɪk peɪn/\nNói với BN: upper middle stomach pain",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -89,14 +89,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800003,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_04",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng nôn ra máu đỏ tươi hoặc chất nôn màu bã cà phê (phân biệt với hemoptysis — ho ra máu).",
-      "backText": "Hematemesis\n/ˌhiː.məˈtem.ə.sɪs/\n• Nghĩa: Nôn ra máu\n• Layman's term: vomiting blood\n• Câu mẫu: \"Please go to the emergency department right away if you start vomiting blood.\"",
+      "frontText": "Nôn ra máu",
+      "backText": "Hematemesis /ˌhiː.məˈtem.ə.sɪs/\nNói với BN: vomiting blood",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -112,14 +112,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800004,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_05",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nĐi cầu phân đen sệt, bóng như hắc ín, mùi khắm đặc trưng do xuất huyết tiêu hóa trên.",
-      "backText": "Melena\n/məˈliː.nə/\n• Nghĩa: Đi cầu phân đen\n• Layman's term: black, tarry stools caused by bleeding in the upper gut\n• Câu mẫu: \"Have your stools looked black and sticky like tar recently?\"",
+      "frontText": "Đi cầu phân đen",
+      "backText": "Melena /məˈliː.nə/\nNói với BN: black, tarry stools",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -135,14 +135,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800005,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_06",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Gọi tên thuật ngữ y khoa & cách nói dễ hiểu cho bệnh nhân (đọc to 3 lần):\nTình trạng hình thành sỏi trong túi mật (thường là một trong những nguyên nhân hàng đầu gây viêm tụy cấp).",
-      "backText": "Cholelithiasis (Gallstones)\n/ˌkoʊ.lɪ.lɪˈθaɪ.ə.sɪs/\n• Nghĩa: Sỏi túi mật\n• Layman's term: hardened deposits (stones) in the gallbladder\n• Câu mẫu: \"An ultrasound will help us check if you have stones in your gallbladder.\"",
+      "frontText": "Sỏi túi mật",
+      "backText": "Cholelithiasis /ˌkoʊ.lɪ.lɪˈθaɪ.ə.sɪs/\nNói với BN: gallstones",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -158,14 +158,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800006,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_07",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Nha khoa — Gọi tên thuật ngữ & cách nói dễ hiểu (đọc to 3 lần):\nNhiễm trùng nặng mô nha chu làm tổn thương nướu và tiêu xương ổ răng nâng đỡ răng (từng ra bài Reading dài Đợt 39!).",
-      "backText": "Periodontitis\n/ˌper.i.oʊ.dɒnˈtaɪ.tɪs/\n• Nghĩa: Viêm nha chu\n• Layman's term: serious gum infection that damages the gums and bone supporting the teeth\n• Câu mẫu: \"If untreated, this deep gum infection can loosen your teeth over time.\"",
+      "frontText": "Viêm nha chu (Nha khoa)",
+      "backText": "Periodontitis /ˌper.i.oʊ.dɒnˈtaɪ.tɪs/\nNói với BN: serious gum infection",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -181,14 +181,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800007,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_08",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Nha khoa — Gọi tên thuật ngữ & cách nói dễ hiểu (đọc to 3 lần):\nGiai đoạn sớm, có thể hồi phục của bệnh nướu: nướu sưng đỏ và dễ chảy máu khi chải răng.",
-      "backText": "Gingivitis\n/ˌdʒɪn.dʒɪˈvaɪ.tɪs/\n• Nghĩa: Viêm nướu\n• Layman's term: red, swollen gums that bleed easily when brushing\n• Câu mẫu: \"Mild gum inflammation can usually be reversed with good daily brushing and professional cleaning.\"",
+      "frontText": "Viêm nướu (Nha khoa)",
+      "backText": "Gingivitis /ˌdʒɪn.dʒɪˈvaɪ.tɪs/\nNói với BN: red, swollen, bleeding gums",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -204,14 +204,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800008,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_09",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Nha khoa — Gọi tên thuật ngữ & cách nói dễ hiểu (đọc to 3 lần):\nTình trạng tổn thương phá hủy men răng và ngà răng do vi khuẩn tạo acid từ đường.",
-      "backText": "Dental caries\n/ˈden.təl ˈkeə.riːz/\n• Nghĩa: Sâu răng\n• Layman's term: tooth decay / cavities\n• Câu mẫu: \"Limiting sugary drinks and using fluoride toothpaste helps prevent tooth decay.\"",
+      "frontText": "Sâu răng (Nha khoa)",
+      "backText": "Dental caries /ˈden.təl ˈkeə.riːz/\nNói với BN: tooth decay / cavities",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -227,14 +227,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800009,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_10",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Nha khoa — Phân biệt cặp thuật ngữ (đọc to 3 lần):\nLớp màng vi khuẩn mềm bám dính trên bề mặt răng vs. lớp mảng bám đã vôi hóa cứng bám sát viền nướu.",
-      "backText": "Dental plaque vs. Calculus (Tartar)\n/plæk/ vs /ˈkæl.kjʊ.ləs/\n• Nghĩa: Mảng bám răng vs Cao răng (vôi răng)\n• Layman's term: sticky film of bacteria on teeth vs. hardened plaque\n• Câu mẫu: \"Daily brushing removes soft plaque, but hardened tartar needs to be removed by a dentist.\"",
+      "frontText": "Mảng bám răng vs Cao răng",
+      "backText": "Dental plaque vs. Calculus\nNói với BN: soft plaque vs. hardened tartar",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -250,14 +250,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800010,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_11",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Nha khoa — Gọi tên thuật ngữ & cách nói dễ hiểu (đọc to 3 lần):\nTình trạng hơi thở có mùi hôi kéo dài (thường gặp do bệnh nướu răng hoặc vệ sinh răng miệng kém).",
-      "backText": "Halitosis\n/ˌhæl.ɪˈtoʊ.sɪs/\n• Nghĩa: Hôi miệng\n• Layman's term: persistent bad breath\n• Câu mẫu: \"Persistent bad breath is often a sign of gum disease or trapped food between the teeth.\"",
+      "frontText": "Hôi miệng (Nha khoa)",
+      "backText": "Halitosis /ˌhæl.ɪˈtoʊ.sɪs/\nNói với BN: persistent bad breath",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -273,14 +273,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800011,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_12",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Speaking — Giải thích bệnh (60–90 giây, ghi âm):\nGiải thích dễ hiểu về Acute pancreatitis (Viêm tụy cấp) cho bệnh nhân ra viện theo khung 4 bước.",
-      "backText": "1. Causes: \"Your pancreas became suddenly swollen—most commonly due to gallstones or alcohol.\"\n2. Care/Treatment: \"While recovering, please stop drinking alcohol completely, follow a low-fat diet, and take your medications as directed.\"\n3. Tests: \"We may recheck your blood tests and abdominal ultrasound at follow-up.\"\n4. Red flags: \"Come back to the ER immediately if severe upper belly pain, repeated vomiting, or fever returns.\"",
+      "frontText": "Writing: Kiêng rượu bia / Ăn ít béo",
+      "backText": "is strongly advised to abstain from alcohol\nshould follow a low-fat diet",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -296,14 +296,14 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800012,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     },
     {
       "id": "card_ump_w2_13",
       "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
       "type": "basic",
-      "frontText": "Speaking — Giải thích bệnh (60–90 giây, ghi âm):\nGiải thích về Periodontitis (Viêm nha chu) & hướng dẫn bệnh nhân vệ sinh răng miệng hằng ngày.",
-      "backText": "1. What it is: \"Periodontitis is a deeper gum infection that damages the gums and the bone holding your teeth.\"\n2. Cause: \"It starts when sticky plaque hardens into tartar along the gumline.\"\n3. Home care: \"Brush twice a day with fluoride toothpaste, floss daily to clean between teeth, and avoid smoking.\"\n4. Follow-up: \"Please visit your dentist regularly for professional scaling and check-ups.\"",
+      "frontText": "Writing: Đi khám cấp cứu ngay nếu...",
+      "backText": "Please seek immediate medical attention if...\n(dùng chốt cuối bài Health Education)",
       "frontImageId": null,
       "backImageId": null,
       "occlusionGroupId": null,
@@ -319,53 +319,7 @@
         "lastReviewed": null
       },
       "createdAt": 1798258800013,
-      "updatedAt": 1798258800000
-    },
-    {
-      "id": "card_ump_w2_14",
-      "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
-      "type": "basic",
-      "frontText": "Writing (Câu khuyên bảo lịch sự) — Viết sang tiếng Anh:\n\"Bệnh nhân được khuyên mạnh mẽ nên kiêng rượu bia hoàn toàn, ăn chế độ ít béo và chia thành nhiều bữa nhỏ.\"",
-      "backText": "• Mẫu cụm từ hay:\n  - is strongly advised to abstain from alcohol\n  - should follow a low-fat diet\n  - is recommended to eat small, frequent meals\n• Câu hoàn chỉnh:\n  \"The patient is strongly advised to abstain from alcohol completely, should follow a low-fat diet, and is recommended to eat small, frequent meals.\"",
-      "frontImageId": null,
-      "backImageId": null,
-      "occlusionGroupId": null,
-      "occlusionImageId": null,
-      "masks": [],
-      "activeMaskId": null,
-      "srs": {
-        "interval": 0,
-        "easeFactor": 2.5,
-        "repetitions": 0,
-        "dueDate": 1798258800000,
-        "lapses": 0,
-        "lastReviewed": null
-      },
-      "createdAt": 1798258800014,
-      "updatedAt": 1798258800000
-    },
-    {
-      "id": "card_ump_w2_15",
-      "deckId": "deck_ta_ump_tuan2_tieu_hoa_nha_khoa",
-      "type": "basic",
-      "frontText": "Writing (Dặn dò dấu hiệu cảnh báo — Red flags) — Dịch sang tiếng Anh:\n\"Vui lòng đi khám cấp cứu ngay nếu bạn bị đau bụng dữ dội, nôn ói liên tục hoặc sốt cao.\"",
-      "backText": "• Mẫu chuẩn trong Health Education / Discharge Instructions:\n  \"Please seek immediate medical attention if you develop severe abdominal pain, persistent vomiting, or high fever.\"\n\n💡 Mẹo ăn điểm: Luôn kết thúc bài Health Education bằng 1 câu red flags rõ ràng (seek immediate medical attention if...).",
-      "frontImageId": null,
-      "backImageId": null,
-      "occlusionGroupId": null,
-      "occlusionImageId": null,
-      "masks": [],
-      "activeMaskId": null,
-      "srs": {
-        "interval": 0,
-        "easeFactor": 2.5,
-        "repetitions": 0,
-        "dueDate": 1798258800000,
-        "lapses": 0,
-        "lastReviewed": null
-      },
-      "createdAt": 1798258800015,
-      "updatedAt": 1798258800000
+      "updatedAt": 1798443600000
     }
   ],
   "media": []
