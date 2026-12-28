@@ -1,5 +1,13 @@
 import { isDue, previewIntervals, reviewCard } from './srs.js';
 import { renderOcclusionView } from './image-occlusion.js';
+import {
+  isTtsSupported,
+  getTtsRate,
+  setTtsRate,
+  extractSpeakableEnglish,
+  speakEnglish,
+  stopSpeech
+} from './tts.js';
 
 function shuffleArray(arr) {
   const copy = [...arr];
@@ -35,6 +43,11 @@ export class FlashcardSession {
     this.showAllMasks = false;
     this.isFlipped = false;
     this.shuffled = options.mode === 'free';
+    this.ttsSupported = isTtsSupported();
+    this.ttsRate = getTtsRate();
+    this.deckHasEnglish = this.allCards.some(
+      (c) => extractSpeakableEnglish(c.backText).term || extractSpeakableEnglish(c.frontText).term
+    );
 
     const initialQueue =
       this.mode === 'srs'
@@ -57,6 +70,7 @@ export class FlashcardSession {
   }
 
   destroy() {
+    stopSpeech();
     document.removeEventListener('keydown', this._onKeyDown);
   }
 
@@ -75,7 +89,14 @@ export class FlashcardSession {
       e.preventDefault();
       this.toggleFlip();
     } else if (this.isFlipped) {
-      if (e.key === 'ArrowLeft') {
+      if (e.key === 'r' || e.key === 'R') {
+        const speech = extractSpeakableEnglish(this.queue[0].backText);
+        if (this.ttsSupported && speech.term) {
+          e.preventDefault();
+          const btn = this.container.querySelector('#speakTermBtn');
+          this._playSpeech(speech.term, btn);
+        }
+      } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         this.rate(1);
       } else if (e.key === 'ArrowRight') {
@@ -97,9 +118,30 @@ export class FlashcardSession {
     if (this.isTransitioning) return;
     const cardEl = this.container.querySelector('.study-card-3d');
     if (!cardEl) return;
+    stopSpeech();
+    this._clearSpeakingState();
     this.isFlipped = !this.isFlipped;
     cardEl.classList.toggle('is-flipped', this.isFlipped);
     this._syncFooterControls();
+  }
+
+  _clearSpeakingState() {
+    this.container.querySelectorAll('.tts-btn.is-speaking').forEach((b) => {
+      b.classList.remove('is-speaking');
+    });
+  }
+
+  _playSpeech(text, btn) {
+    this._clearSpeakingState();
+    speakEnglish(text, {
+      rate: this.ttsRate,
+      onStart: () => {
+        if (btn) btn.classList.add('is-speaking');
+      },
+      onEnd: () => {
+        if (btn) btn.classList.remove('is-speaking');
+      }
+    });
   }
 
   async rate(rating) {
@@ -108,8 +150,7 @@ export class FlashcardSession {
     if (!card) return;
 
     this.isTransitioning = true;
-
-    // Tô đậm nút vừa chọn để người dùng thấy rõ phản hồi
+    stopSpeech();
     const activeBtn = this.container.querySelector(`.rate-btn[data-rate="${rating}"]`);
     if (activeBtn) {
       activeBtn.classList.add('is-active-feedback');
@@ -162,6 +203,7 @@ export class FlashcardSession {
   async undo() {
     if (this.isTransitioning || this.history.length === 0) return;
     this.isTransitioning = true;
+    stopSpeech();
     try {
       const snap = this.history.pop();
       if (this.mode === 'srs' && snap.prevSrs) {
@@ -261,6 +303,8 @@ export class FlashcardSession {
         ? Math.min(100, Math.round((this.completedCount / this.totalInitial) * 100))
         : 0;
     const intervals = previewIntervals(card.srs);
+    const frontSpeech = this.ttsSupported ? extractSpeakableEnglish(card.frontText) : { term: '', full: '' };
+    const backSpeech = this.ttsSupported ? extractSpeakableEnglish(card.backText) : { term: '', full: '' };
 
     this.container.innerHTML = `
       <div class="study-shell">
@@ -271,6 +315,13 @@ export class FlashcardSession {
             <span class="study-counter">${this.mode === 'srs' ? 'Lặp lại ngắt quãng' : 'Ôn tự do'} • Còn ${this.queue.length} thẻ</span>
           </div>
           <div class="study-topbar-actions">
+            ${
+              this.ttsSupported && this.deckHasEnglish
+                ? `<button type="button" class="btn btn-ghost btn-sm" id="studyTtsRateBtn" title="Chuyển tốc độ phát âm (1.0x / 0.8x)">${
+                    this.ttsRate < 1 ? '🐢 0.8x' : '⚡ 1.0x'
+                  }</button>`
+                : ''
+            }
             <button type="button" class="btn btn-ghost btn-sm" id="studyUndoBtn" title="Hoàn tác thẻ vừa bấm (Z)" ${
               this.history.length === 0 ? 'disabled' : ''
             }>↩ <span class="hide-xs">Hoàn tác</span></button>
@@ -292,13 +343,20 @@ export class FlashcardSession {
               <div class="study-face study-face-front">
                 <div class="face-header">
                   <span class="face-tag">Mặt trước</span>
-                  ${
-                    card.type === 'occlusion'
-                      ? `<button type="button" class="btn btn-xs btn-ghost occ-toggle-btn" id="occToggleFrontBtn">${
-                          this.showAllMasks ? '🙈 Ẩn ô khác' : '👁️ Hiện ô khác'
-                        }</button>`
-                      : ''
-                  }
+                  <div class="face-header-actions">
+                    ${
+                      frontSpeech.term
+                        ? `<button type="button" class="btn btn-xs btn-ghost tts-btn" id="speakFrontBtn" title="Nghe phát âm tiếng Anh">🔊 Nghe</button>`
+                        : ''
+                    }
+                    ${
+                      card.type === 'occlusion'
+                        ? `<button type="button" class="btn btn-xs btn-ghost occ-toggle-btn" id="occToggleFrontBtn">${
+                            this.showAllMasks ? '🙈 Ẩn ô khác' : '👁️ Hiện ô khác'
+                          }</button>`
+                        : ''
+                    }
+                  </div>
                 </div>
                 <div class="face-body" id="frontFaceBody"></div>
                 <div class="face-hint">Chạm vào thẻ hoặc nhấn Space để lật</div>
@@ -307,13 +365,25 @@ export class FlashcardSession {
               <div class="study-face study-face-back">
                 <div class="face-header">
                   <span class="face-tag face-tag-back">Đáp án</span>
-                  ${
-                    card.type === 'occlusion'
-                      ? `<button type="button" class="btn btn-xs btn-ghost occ-toggle-btn" id="occToggleBackBtn">${
-                          this.showAllMasks ? '🙈 Ẩn ô khác' : '👁️ Hiện tất cả'
-                        }</button>`
-                      : ''
-                  }
+                  <div class="face-header-actions">
+                    ${
+                      backSpeech.term
+                        ? `<button type="button" class="btn btn-xs btn-ghost tts-btn" id="speakTermBtn" title="Nghe phát âm thuật ngữ (Phím R)">🔊 Thuật ngữ</button>`
+                        : ''
+                    }
+                    ${
+                      backSpeech.full && backSpeech.full !== backSpeech.term
+                        ? `<button type="button" class="btn btn-xs btn-ghost tts-btn" id="speakFullBtn" title="Nghe cả 2 dòng tiếng Anh">🔊 Cả 2 dòng</button>`
+                        : ''
+                    }
+                    ${
+                      card.type === 'occlusion'
+                        ? `<button type="button" class="btn btn-xs btn-ghost occ-toggle-btn" id="occToggleBackBtn">${
+                            this.showAllMasks ? '🙈 Ẩn ô khác' : '👁️ Hiện tất cả'
+                          }</button>`
+                        : ''
+                    }
+                  </div>
                 </div>
                 <div class="face-body" id="backFaceBody"></div>
                 <div class="face-hint">Vuốt trái (Quên) / phải (Nhớ) hoặc chọn mức bên dưới</div>
@@ -381,6 +451,38 @@ export class FlashcardSession {
     const undoBtn = this.container.querySelector('#studyUndoBtn');
     if (undoBtn) {
       undoBtn.addEventListener('click', () => this.undo());
+    }
+
+    const ttsRateBtn = this.container.querySelector('#studyTtsRateBtn');
+    if (ttsRateBtn) {
+      ttsRateBtn.addEventListener('click', () => {
+        this.ttsRate = setTtsRate(this.ttsRate < 1 ? 1.0 : 0.8);
+        ttsRateBtn.textContent = this.ttsRate < 1 ? '🐢 0.8x' : '⚡ 1.0x';
+      });
+    }
+
+    const speakFrontBtn = this.container.querySelector('#speakFrontBtn');
+    if (speakFrontBtn) {
+      speakFrontBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._playSpeech(frontSpeech.term, speakFrontBtn);
+      });
+    }
+
+    const speakTermBtn = this.container.querySelector('#speakTermBtn');
+    if (speakTermBtn) {
+      speakTermBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._playSpeech(backSpeech.term, speakTermBtn);
+      });
+    }
+
+    const speakFullBtn = this.container.querySelector('#speakFullBtn');
+    if (speakFullBtn) {
+      speakFullBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this._playSpeech(backSpeech.full, speakFullBtn);
+      });
     }
 
     const shuffleBtn = this.container.querySelector('#studyShuffleBtn');
@@ -609,6 +711,7 @@ export class QuizSession {
   }
 
   destroy() {
+    stopSpeech();
     document.removeEventListener('keydown', this._onKeyDown);
   }
 

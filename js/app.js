@@ -26,6 +26,7 @@ import { isDue } from './srs.js';
 import { OcclusionEditor, renderOcclusionView } from './image-occlusion.js';
 import { FlashcardSession, QuizSession } from './study.js';
 import { parseBulkText, downloadJson, readJsonFile, formatBytes, todaySlug } from './importer.js';
+import { isTtsSupported, extractSpeakableEnglish, speakEnglish, stopSpeech } from './tts.js';
 
 const THEME_KEY = 'flashcard_pwa_theme';
 
@@ -365,6 +366,9 @@ function renderDeckCards() {
     } else {
       const fMedia = card.frontImageId ? state.currentMediaMap.get(card.frontImageId) : null;
       const bMedia = card.backImageId ? state.currentMediaMap.get(card.backImageId) : null;
+      const backSpeech = extractSpeakableEnglish(card.backText);
+      const speech = backSpeech.term ? backSpeech : extractSpeakableEnglish(card.frontText);
+      const showSpeakBtn = isTtsSupported() && Boolean(speech.term);
 
       row.innerHTML = `
         <div class="card-row-col">
@@ -378,11 +382,28 @@ function renderDeckCards() {
         <div class="card-row-meta">
           <span class="badge ${due ? 'badge-warning' : 'badge-success'}">${due ? 'Đến hạn' : 'Đã ôn'}</span>
           <div class="card-row-btns">
+            ${
+              showSpeakBtn
+                ? `<button type="button" class="btn btn-ghost btn-xs tts-btn speak-card-btn" title="Nghe phát âm tiếng Anh">🔊</button>`
+                : ''
+            }
             <button type="button" class="btn btn-ghost btn-xs edit-card-btn">✏️ Sửa</button>
             <button type="button" class="btn btn-danger-ghost btn-xs del-card-btn">🗑️</button>
           </div>
         </div>
       `;
+
+      const speakBtn = row.querySelector('.speak-card-btn');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          listEl.querySelectorAll('.tts-btn.is-speaking').forEach((b) => b.classList.remove('is-speaking'));
+          speakEnglish(speech.term, {
+            onStart: () => speakBtn.classList.add('is-speaking'),
+            onEnd: () => speakBtn.classList.remove('is-speaking')
+          });
+        });
+      }
 
       const ft = row.querySelector('.f-thumb');
       if (ft && fMedia) ft.addEventListener('click', () => openLightbox(fMedia.dataUrl));
@@ -815,6 +836,7 @@ function bindEvents() {
 
   // Nút trong Deck Detail
   $('backToHomeBtn').addEventListener('click', async () => {
+    stopSpeech();
     state.currentDeckId = null;
     showView('homeView');
     await refreshHomeData();

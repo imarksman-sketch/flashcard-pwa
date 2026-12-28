@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcard-pwa-v21';
+const CACHE_NAME = 'flashcard-pwa-v22';
 
 const ASSETS = [
   './',
@@ -15,6 +15,7 @@ const ASSETS = [
   './js/image-occlusion.js',
   './js/study.js',
   './js/importer.js',
+  './js/tts.js',
   './decks/ta-ump-tuan1-tim-mach-ho-hap.json',
   './decks/ta-ump-tuan2-tieu-hoa-nha-khoa.json',
   './ump-roadmap.html',
