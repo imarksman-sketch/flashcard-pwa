@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>English Sprint 9 Ngày · 26/12 – 03/01</title>
+  <title>English Sprint 7 Ngày · 28/12 – 03/01</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -411,7 +411,7 @@
     /* 9-day strip */
     .day-strip {
       display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 18px;
     }
@@ -1496,7 +1496,7 @@
 
     @media (max-width: 680px) {
       .day-strip {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .chunk-form {
         grid-template-columns: 1fr;
@@ -1522,8 +1522,8 @@
       <div class="brand">
         <div class="brand-mark">EN</div>
         <div>
-          <div class="brand-title">English Sprint 9 Ngày</div>
-          <div class="brand-sub">26/12/2026 – 03/01/2027 · Phản xạ nghe – nói tự nhiên</div>
+          <div class="brand-title">English Sprint 7 Ngày</div>
+          <div class="brand-sub">28/12/2026 – 03/01/2027 · Phản xạ nghe – nói tự nhiên</div>
         </div>
       </div>
       <div class="topbar-actions">
@@ -1548,7 +1548,7 @@
       <div class="hero-mid">
         <div class="hero-heading-row">
           <span class="hero-title">Tiến độ toàn chặng</span>
-          <span id="heroCount" class="hero-count">0 / 27 nhiệm vụ</span>
+          <span id="heroCount" class="hero-count">0 / 21 nhiệm vụ</span>
         </div>
         <div class="progress-bar-track">
           <div id="progressBarFill" class="progress-bar-fill"></div>
@@ -1571,7 +1571,7 @@
     <nav class="nav-bar" aria-label="Chuyển chế độ xem">
       <div class="view-tabs">
         <button class="view-tab active" data-view="focus" type="button">Tập trung từng ngày</button>
-        <button class="view-tab" data-view="overview" type="button">Tổng quan 9 ngày</button>
+        <button class="view-tab" data-view="overview" type="button">Tổng quan 7 ngày</button>
         <button class="view-tab" data-view="chunks" type="button">
           Kho cụm từ
           <span id="chunksTabBadge" class="tab-badge">0</span>
@@ -1692,15 +1692,15 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'english_sprint_9d_v1';
+      const STORAGE_KEY = 'english_sprint_7d_v1';
       const RING_CIRCUMFERENCE = 2 * Math.PI * 33;
 
       const PLAN_DAYS = [
         {
-          id: '2026-12-26',
-          dow: 'T7',
-          dateShort: '26/12',
-          fullDate: 'Thứ 7 · 26/12/2026',
+          id: '2026-12-28',
+          dow: 'T2',
+          dateShort: '28/12',
+          fullDate: 'Thứ 2 · 28/12/2026',
           clipBadge: 'Clip #1 · Ngày 1/2 · 0.9x',
           clipPlaceholder: 'Tên hoặc link clip #1 (Vanessa / Matt D\'Avella)...',
           subtitle: 'Làm quen với nhịp nối âm và ghi âm mốc xuất phát ngày đầu.',
@@ -1730,13 +1730,13 @@
           ]
         },
         {
-          id: '2026-12-27',
-          dow: 'CN',
-          dateShort: '27/12',
-          fullDate: 'Chủ nhật · 27/12/2026',
+          id: '2026-12-29',
+          dow: 'T3',
+          dateShort: '29/12',
+          fullDate: 'Thứ 3 · 29/12/2026',
           clipBadge: 'Clip #1 · Ngày 2/2 · 1.0x',
           clipPlaceholder: 'Ghi chú dùng lại Clip #1 (tùy chọn link)...',
-          subtitle: 'Tăng tốc lên 1.0x và thử phản xạ hội thoại nhẹ với AI Voice.',
+          subtitle: 'Tăng tốc lên 1.0x và thử phản xạ hội thoại ngắn với AI Voice.',
           isHoliday: false,
           tasks: [
             {
@@ -1748,25 +1748,25 @@
             },
             {
               key: 'speaking',
-              name: 'Roleplay AI Voice cuối tuần',
+              name: 'Roleplay AI Voice đời thường / công việc',
               duration: '10p',
-              desc: 'Tình huống gọi đồ ăn / cà phê và tán gẫu nhẹ cuối tuần. Yêu cầu AI nói tốc độ tự nhiên như người bản xứ.',
+              desc: 'Tình huống đời thường (gọi cà phê, hỏi thăm) hoặc trao đổi công việc ngắn. Yêu cầu AI nói tốc độ tự nhiên.',
               hint: 'Dặn AI: "Don\'t correct me mid-conversation; give 3 quick tips at the end."'
             },
             {
               key: 'srs',
               name: 'Ôn cụm hôm qua & tự đặt câu',
               duration: '5p',
-              desc: 'Ôn 3–5 cụm đã lưu ngày 26/12, tự đặt 1 câu mới áp vào cuộc sống thật và đọc to.',
+              desc: 'Ôn 3–5 cụm đã lưu ngày 28/12, tự đặt 1 câu mới áp vào cuộc sống thật và đọc to.',
               hint: 'Mở tab "Kho cụm từ" để lật nghĩa kiểm tra nhanh.'
             }
           ]
         },
         {
-          id: '2026-12-28',
-          dow: 'T2',
-          dateShort: '28/12',
-          fullDate: 'Thứ 2 · 28/12/2026',
+          id: '2026-12-30',
+          dow: 'T4',
+          dateShort: '30/12',
+          fullDate: 'Thứ 4 · 30/12/2026',
           clipBadge: 'Clip #2 · Ngày 1/2 · 0.9x',
           clipPlaceholder: 'Tên hoặc link clip #2 (Rachel\'s English)...',
           subtitle: 'Tập trung giải mã các kiểu nối âm / giảm âm thường gặp nhất.',
@@ -1781,83 +1781,17 @@
             },
             {
               key: 'speaking',
-              name: 'Tự nói về kế hoạch tuần này',
+              name: 'Kể 1 chuyện / tình huống trong tuần',
               duration: '10p',
-              desc: 'Nói tự do 2p về việc bận nhất tuần này. Tuyệt đối không dừng lại sửa ngữ pháp giữa câu.',
+              desc: 'Nói tự do 2p kể lại 1 chuyện hoặc tình huống trong tuần. Tuyệt đối không dừng lại sửa ngữ pháp giữa câu.',
               hint: 'Ưu tiên giữ nhịp nói liên tục hơn là câu hoàn hảo.'
             },
             {
               key: 'srs',
-              name: 'Lưu cụm mới + ôn cụm cũ',
+              name: 'Lưu thêm 3–5 cụm + ôn cụm cũ',
               duration: '5p',
-              desc: 'Lưu thêm 3–5 cụm từ Clip #2 và đọc lướt lại các cụm ngày 26/12.',
+              desc: 'Lưu thêm 3–5 cụm từ Clip #2 và đọc lướt lại các cụm ngày 28/12.',
               hint: 'Gắn thêm nghĩa ngắn hoặc tình huống dùng để dễ nhớ phản xạ.'
-            }
-          ]
-        },
-        {
-          id: '2026-12-29',
-          dow: 'T3',
-          dateShort: '29/12',
-          fullDate: 'Thứ 3 · 29/12/2026',
-          clipBadge: 'Clip #2 · Ngày 2/2 · 1.0x',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #2 (tùy chọn link)...',
-          subtitle: 'Bắt đúng ngữ điệu lên xuống và tập trao đổi công việc ngắn.',
-          isHoliday: false,
-          tasks: [
-            {
-              key: 'shadowing',
-              name: 'Shadowing — Clip #2 (1.0x)',
-              duration: '10–15p',
-              desc: 'Nhại lại Clip #2 ở 1.0x, tập trung bắt đúng trọng âm câu và ngữ điệu lên xuống.',
-              hint: 'Cảm nhận như đang bắt chước nhịp nhạc của câu thay vì đọc từng chữ.'
-            },
-            {
-              key: 'speaking',
-              name: 'Roleplay AI Voice công việc',
-              duration: '10p',
-              desc: 'Trao đổi ngắn với đồng nghiệp về việc đổi lịch / nhờ hỗ trợ công việc.',
-              hint: 'Thử dùng 1–2 cụm lịch sự: "Could you cover for me?", "Would it work if..."'
-            },
-            {
-              key: 'srs',
-              name: 'Ôn nhanh SRS (đọc to)',
-              duration: '5p',
-              desc: 'Mở kho cụm từ, đọc to cả cụm lẫn 1 câu ví dụ ngắn. Không chỉ lướt bằng mắt.',
-              hint: 'Từ nào bật ra ngay trong 2 giây thì đánh dấu "Đã thuộc".'
-            }
-          ]
-        },
-        {
-          id: '2026-12-30',
-          dow: 'T4',
-          dateShort: '30/12',
-          fullDate: 'Thứ 4 · 30/12/2026',
-          clipBadge: 'Clip #3 · Ngày 1/2 · 0.9x',
-          clipPlaceholder: 'Tên hoặc link clip #3 (All Ears English)...',
-          subtitle: 'Nâng cấp lên hội thoại 2 người có tốc độ và phản ứng qua lại.',
-          isHoliday: false,
-          tasks: [
-            {
-              key: 'shadowing',
-              name: 'Shadowing — Clip #3 (0.9x)',
-              duration: '10–15p',
-              desc: 'Chọn 1 đoạn hội thoại 2 người trên All Ears English (1–2p). Nghe không CC trước → soi chỗ nuốt âm → nhại 0.9x.',
-              hint: 'Chú ý các từ đệm tự nhiên: "Honestly", "You know what", "That makes sense".'
-            },
-            {
-              key: 'speaking',
-              name: 'Kể 1 chuyện trong tuần',
-              duration: '10p',
-              desc: 'Nói tự do 2p kể lại 1 tình huống dở khóc dở cười hoặc 1 việc khiến bạn mệt/vui trong tuần.',
-              hint: 'Tập trung kể theo mạch: chuyện gì xảy ra → bạn thấy sao → kết quả.'
-            },
-            {
-              key: 'srs',
-              name: 'Lưu 3–5 cụm cửa miệng',
-              duration: '5p',
-              desc: 'Nhặt 3–5 cụm giao tiếp cửa miệng từ Clip #3 vào kho cụm từ và đọc to.',
-              hint: 'Mỗi ngày thêm vài cụm dùng được ngay sẽ hiệu quả hơn nhồi 20 từ.'
             }
           ]
         },
@@ -1866,16 +1800,16 @@
           dow: 'T5',
           dateShort: '31/12',
           fullDate: 'Thứ 5 · 31/12/2026',
-          clipBadge: 'Clip #3 · Ngày 2/2 · 1.0x',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #3 (tùy chọn link)...',
-          subtitle: 'Ngày cuối năm: giữ nhịp tự nhiên, nếu bận bật chế độ 10 phút.',
+          clipBadge: 'Clip #2 · Ngày 2/2 · 1.0x',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #2 (tùy chọn link)...',
+          subtitle: 'Ngày cuối năm: bắt ngữ điệu lên xuống, nếu bận bật chế độ 10 phút.',
           isHoliday: true,
           tasks: [
             {
               key: 'shadowing',
-              name: 'Shadowing — Clip #3 (1.0x)',
+              name: 'Shadowing — Clip #2 (1.0x)',
               duration: '10–15p',
-              desc: 'Nhại lại Clip #3 ở 1.0x, cố đuổi kịp tốc độ chuyển lượt của hội thoại 2 người.',
+              desc: 'Nhại lại Clip #2 ở 1.0x, tập trung bắt đúng trọng âm câu và ngữ điệu lên xuống.',
               hint: 'Đi chơi tối thì tranh thủ buổi sáng hoặc bật chế độ ngày bận (10p).'
             },
             {
@@ -1887,9 +1821,9 @@
             },
             {
               key: 'srs',
-              name: 'Tổng ôn cụm từ từ 26/12',
+              name: 'Tổng ôn cụm từ từ 28/12',
               duration: '5p',
-              desc: 'Lướt ôn toàn bộ cụm đã lưu từ T7 đến nay trong tab Kho cụm từ.',
+              desc: 'Lướt ôn toàn bộ cụm đã lưu từ T2 (28/12) đến nay trong tab Kho cụm từ.',
               hint: 'Ưu tiên đọc lại những cụm chưa đánh dấu "Đã thuộc".'
             }
           ]
@@ -1932,17 +1866,17 @@
           dow: 'T7',
           dateShort: '02/01',
           fullDate: 'Thứ 7 · 02/01/2027',
-          clipBadge: 'Clip #4 · Ngày 1/2 · 0.9x',
-          clipPlaceholder: 'Tên hoặc link clip #4 theo sở thích...',
-          subtitle: 'Chọn đúng chủ đề bạn thích để học tự nhiên và bền nhất.',
+          clipBadge: 'Clip #3 · Ngày 1/2 · 0.9x',
+          clipPlaceholder: 'Tên hoặc link clip #3 (All Ears English / chủ đề yêu thích)...',
+          subtitle: 'Nâng cấp lên hội thoại 2 người hoặc chủ đề đúng sở thích của bạn.',
           isHoliday: false,
           tasks: [
             {
               key: 'shadowing',
-              name: 'Shadowing — Clip #4 (0.9x)',
+              name: 'Shadowing — Clip #3 (0.9x)',
               duration: '10–15p',
-              desc: 'Chọn 1 đoạn 1–2p về chủ đề bạn thích (công nghệ, sức khỏe, thể thao, du lịch) trên YouTube bản xứ. Soi CC → nhại 0.9x.',
-              hint: 'Chủ đề quen giúp não đoán ngữ cảnh nhanh và đỡ áp lực từ vựng.'
+              desc: 'Chọn 1 đoạn 1–2p trên All Ears English (hội thoại 2 người) hoặc chủ đề yêu thích trên YouTube bản xứ. Soi CC → nhại 0.9x.',
+              hint: 'Chú ý các từ đệm tự nhiên: "Honestly", "You know what", "That makes sense".'
             },
             {
               key: 'speaking',
@@ -1953,10 +1887,10 @@
             },
             {
               key: 'srs',
-              name: 'Lưu 3–5 cụm từ Clip #4',
+              name: 'Lưu 3–5 cụm từ Clip #3',
               duration: '5p',
-              desc: 'Nhặt 3–5 cụm hay nhất từ Clip #4 vào kho cụm từ và đọc to.',
-              hint: 'Sẵn sàng chốt danh sách 15–20 cụm thuộc lòng vào ngày mai.'
+              desc: 'Nhặt 3–5 cụm hay nhất từ Clip #3 vào kho cụm từ và đọc to.',
+              hint: 'Sẵn sàng chốt danh sách 12–15 cụm thuộc lòng vào ngày mai.'
             }
           ]
         },
@@ -1965,28 +1899,28 @@
           dow: 'CN',
           dateShort: '03/01',
           fullDate: 'Chủ nhật · 03/01/2027',
-          clipBadge: 'Clip #4 · Ngày 2/2 & Tổng kết',
-          clipPlaceholder: 'Ghi chú dùng lại Clip #4 + nghe lại Clip #3...',
+          clipBadge: 'Clip #3 · Ngày 2/2 & Tổng kết',
+          clipPlaceholder: 'Ghi chú dùng lại Clip #3 + nghe lại Clip #2...',
           subtitle: 'Về đích tuần 1: đo tiến bộ thật bằng bản ghi âm đối chiếu.',
           isHoliday: false,
           tasks: [
             {
               key: 'shadowing',
-              name: 'Shadowing — Clip #4 (1.0x) + nghe #3',
+              name: 'Shadowing — Clip #3 (1.0x) + nghe #2',
               duration: '10–15p',
-              desc: 'Nhại Clip #4 ở 1.0x + nghe lại Clip #3 không phụ đề để kiểm tra độ nhạy tai.',
+              desc: 'Nhại Clip #3 ở 1.0x + nghe lại Clip #2 không phụ đề để kiểm tra độ nhạy tai.',
               hint: 'Bạn sẽ thấy nhiều chỗ từng trượt nay nghe rõ hơn hẳn.'
             },
             {
               key: 'speaking',
-              name: 'So sánh bản ghi âm 26/12 vs 03/01',
+              name: 'So sánh bản ghi âm 28/12 vs 03/01',
               duration: '10p',
-              desc: 'Nghe lại bản ghi âm ngày 26/12 và tự nói lại đúng chủ đề đó hôm nay để đo độ mượt sau 9 ngày.',
+              desc: 'Nghe lại bản ghi âm ngày 28/12 và tự nói lại đúng chủ đề đó hôm nay để đo độ mượt sau 7 ngày.',
               hint: 'Ghi nhận 1–2 điểm đã cải thiện rõ trong khung Tổng kết bên dưới.'
             },
             {
               key: 'srs',
-              name: 'Chốt kho ~15–20 cụm tuần 1',
+              name: 'Chốt kho ~12–15 cụm tuần 1',
               duration: '5p',
               desc: 'Ôn toàn bộ cụm trong tab Kho cụm từ, đánh dấu "Đã thuộc" các cụm phản xạ mượt.',
               hint: 'Những cụm chưa thuộc sẽ ưu tiên mang sang tuần 2.'
@@ -2308,16 +2242,16 @@
         document.getElementById('ringFill').style.strokeDashoffset = String(offset);
         document.getElementById('ringLabel').textContent = `${totals.pct}%`;
         document.getElementById('progressBarFill').style.width = `${totals.pct}%`;
-        document.getElementById('heroCount').textContent = `${totals.doneTasks} / ${totals.totalTasks} nhiệm vụ · ${totals.completedDays}/9 ngày xong`;
+        document.getElementById('heroCount').textContent = `${totals.doneTasks} / ${totals.totalTasks} nhiệm vụ · ${totals.completedDays}/7 ngày xong`;
         document.getElementById('streakVal').textContent = `🔥 ${totals.streak}`;
         document.getElementById('xpVal').textContent = `${totals.xp}`;
         document.getElementById('chunksTabBadge').textContent = `${totals.totalChunks}`;
 
         const tipEl = document.getElementById('heroTip');
-        if (totals.completedDays === 9) {
-          tipEl.textContent = 'Xuất sắc! Bạn đã hoàn thành trọn vẹn 9 ngày Sprint. Nghe lại bản ghi âm 26/12 để tự kiểm chứng.';
-        } else if (totals.completedDays >= 5) {
-          tipEl.textContent = `Đang giữ đà rất tốt (${totals.completedDays}/9 ngày xong). Nhớ đọc to cụm từ thay vì chỉ nhìn bằng mắt.`;
+        if (totals.completedDays === 7) {
+          tipEl.textContent = 'Xuất sắc! Bạn đã hoàn thành trọn vẹn 7 ngày Sprint. Nghe lại bản ghi âm 28/12 để tự kiểm chứng.';
+        } else if (totals.completedDays >= 4) {
+          tipEl.textContent = `Đang giữ đà rất tốt (${totals.completedDays}/7 ngày xong). Nhớ đọc to cụm từ thay vì chỉ nhìn bằng mắt.`;
         } else if (totals.doneTasks > 0) {
           tipEl.textContent = 'Khởi động mượt rồi! Xong đủ các bước trong ngày sẽ nhận thưởng +20 XP.';
         } else {
@@ -2384,7 +2318,7 @@
             </div>
             <div class="summary-stats-grid">
               <div class="summary-mini">
-                <div class="summary-mini-val">${totals.completedDays}/9</div>
+                <div class="summary-mini-val">${totals.completedDays}/7</div>
                 <div class="summary-mini-lbl">Ngày hoàn thành</div>
               </div>
               <div class="summary-mini">
@@ -2399,11 +2333,11 @@
 
             <button type="button" class="review-check ${s.comparedRecording ? 'checked' : ''}" data-summary-check="comparedRecording">
               <span>${s.comparedRecording ? '✅' : '⬜'}</span>
-              <span>Đã nghe lại bản ghi âm 26/12 và so sánh với bản nói ngày 03/01</span>
+              <span>Đã nghe lại bản ghi âm 28/12 và so sánh với bản nói ngày 03/01</span>
             </button>
             <button type="button" class="review-check ${s.reviewedChunks ? 'checked' : ''}" data-summary-check="reviewedChunks">
               <span>${s.reviewedChunks ? '✅' : '⬜'}</span>
-              <span>Đã rà soát lại toàn bộ cụm từ tuần 1 (mục tiêu 15–20 cụm)</span>
+              <span>Đã rà soát lại toàn bộ cụm từ tuần 1 (mục tiêu 12–15 cụm)</span>
             </button>
             <button type="button" class="review-check ${s.plannedWeek2 ? 'checked' : ''}" data-summary-check="plannedWeek2">
               <span>${s.plannedWeek2 ? '✅' : '⬜'}</span>
@@ -2411,7 +2345,7 @@
             </button>
 
             <div class="field-group" style="margin-top: 12px;">
-              <label class="field-label" for="sumRecNote">Nhận xét so sánh bản ghi âm 26/12 vs 03/01</label>
+              <label class="field-label" for="sumRecNote">Nhận xét so sánh bản ghi âm 28/12 vs 03/01</label>
               <textarea id="sumRecNote" class="textarea" placeholder="Tốc độ nói, độ ngắt quãng, chỗ nối âm nghe rõ hơn...">${escapeHtml(s.recordingNote)}</textarea>
             </div>
             <div class="field-group">
@@ -2796,7 +2730,7 @@
           <div class="chunks-toolbar">
             <div>
               <h2 style="font-size: 18px; font-weight: 800; letter-spacing: -0.02em;">Kho cụm từ SRS (đọc to 5 phút/ngày)</h2>
-              <div style="font-size: 12.5px; color: var(--text-subtle);">Tự động gom từ cả 9 ngày · ${masteredCount}/${allChunks.length} cụm đã thuộc</div>
+              <div style="font-size: 12.5px; color: var(--text-subtle);">Tự động gom từ cả 7 ngày · ${masteredCount}/${allChunks.length} cụm đã thuộc</div>
             </div>
             <div class="filter-pills">
               <button type="button" class="filter-pill ${chunkFilter === 'all' ? 'active' : ''}" data-filter="all">Tất cả (${allChunks.length})</button>
@@ -2997,7 +2931,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `english-sprint-9-ngay-${detectDefaultDayId()}.json`;
+        a.download = `english-sprint-7-ngay-${detectDefaultDayId()}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
